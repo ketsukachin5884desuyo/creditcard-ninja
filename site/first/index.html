@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --plum:#2A2138; --plum2:#453A5E; --silver:#C9CBD4; --silver-bg:#F2F2F5;
+  --line:#D5D6DE; --ink:#26262E; --muted:#63636F; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--silver-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--plum2)}
+header.site-head{background:var(--plum);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+.crumbs{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.crumbs a{color:var(--plum2)}
+.date-line{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+h1{font-size:25px;line-height:1.5;color:var(--plum);margin:6px 0 12px}
+h2{font-size:19px;color:var(--plum);border-left:5px solid var(--silver);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--plum2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E9EAF0;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--plum);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--silver);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--plum2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--plum);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--silver);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--plum);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--plum2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+dl.faq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:14px 0}
+dl.faq dt{font-weight:700;color:var(--plum);margin:14px 0 4px}
+dl.faq dd{margin:0 0 14px}
+.search-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.search-box input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--silver);border-radius:8px}
+.page-list{list-style:none;margin:14px 0;padding:0}
+.page-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.page-list .pl-title{font-weight:700}
+.page-list .pl-desc{font-size:13.5px;color:var(--muted)}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--plum);color:#EDEEF2;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#EDEEF2;text-decoration:none}
+footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
+</style>
+<title>初めての人の審査｜審査の不安、ほんとのところ</title>
+<meta content="初めてクレジットカードを作る人向けに、申込の流れ、必要なもの、年齢の条件、記入ミスで落ちないための確認点、最初の限度額の考え方を整理します。" name="description"/>
+<link href="https://card-shinsa.nomaki.jp/first/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="初めての人の審査｜審査の不安、ほんとのところ" property="og:title"/>
+<meta content="初めてクレジットカードを作る人向けに、申込の流れ、必要なもの、年齢の条件、記入ミスで落ちないための確認点、最初の限度額の考え方を整理します。" property="og:description"/>
+<meta content="https://card-shinsa.nomaki.jp/first/" property="og:url"/>
+<meta content="審査の不安、ほんとのところ" property="og:site_name"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "審査の不安、ほんとのところ",
+   "url": "https://card-shinsa.nomaki.jp/"
+  },
+  {
+   "@type": "WebPage",
+   "name": "初めての人の審査｜審査の不安、ほんとのところ",
+   "description": "初めてクレジットカードを作る人向けに、申込の流れ、必要なもの、年齢の条件、記入ミスで落ちないための確認点、最初の限度額の考え方を整理します。",
+   "url": "https://card-shinsa.nomaki.jp/first/",
+   "datePublished": "2026-12-05",
+   "dateModified": "2026-12-05",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "審査の不安、ほんとのところ",
+    "url": "https://card-shinsa.nomaki.jp/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://card-shinsa.nomaki.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "初めての人の審査",
+     "item": "https://card-shinsa.nomaki.jp/first/"
+    }
+   ]
+  }
+ ]
+}
+</script></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
+<div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
+<nav>
+<a href="../mechanism/">審査の仕組み</a>
+<a href="../first/">初めての人</a>
+<a href="../student/">学生</a>
+<a href="../partner/">主婦・パート・無職</a>
+<a href="../retry/">落ちた後</a>
+<a href="../compare/">条件別カード比較</a>
+<a href="../campaign/">キャンペーンの読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../search/">サイト内検索</a>
+<a href="../about/">運営者について</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="初めてクレジットカードを作る人向けに、申込の流れ、必要なもの、年齢の条件、記入ミスで落ちないための確認点、最初の限度額の考え方を整理します。" data-page="first" data-title="初めての人の審査｜審査の不安、ほんとのところ">
+<nav class="crumbs"><a href="../">トップ</a> ＞ 初めての人の審査</nav>
+<h1>初めての人の審査</h1>
+<p class="date-line">公開日：2026年12月5日／更新日：2026年12月5日</p>
+<p class="lead">1枚目のカードは、誰でも不安なものです。ただ、初めての人の審査でつまずく原因の多くは、収入の多寡よりも「申込の手続き側」にあります。申し込む前に揃えるものと、書くときの注意点を先に押さえておくと、余計な不合格を避けられます。</p>
+<h2>申し込みの流れ</h2>
+<ul class="key-list">
+<li>申込フォームに属性情報（住所・職業・年収など）を入力する</li>
+<li>本人確認書類を提出する（運転免許証、マイナンバーカードなど。オンラインで画像を送る形が主流）</li>
+<li>カード会社が信用情報を照会し、審査する</li>
+<li>発行されれば郵送で届く。在籍確認の電話が勤務先にかかる場合もある</li>
+</ul>
+<h2>年齢の条件</h2>
+<p>多くのカードは「18歳以上（高校生を除く）」が申込条件です。未成年の場合は親権者の同意が必要になります。具体的な条件はカードごとに違うので、申込ページの申込条件の欄で確認してください。</p>
+<h2>記入ミスで落ちないために</h2>
+<div class="point-box">
+<div class="box-title">送信前の確認リスト</div>
+<ul>
+<li>現住所が本人確認書類の住所と一致しているか（引っ越し直後は特に注意）</li>
+<li>勤務先の正式名称・所在地・電話番号が正しいか</li>
+<li>年収は税込の金額で書いているか（会社によって定義が違う場合は指示に従う）</li>
+<li>他社からの借入がある場合、その金額を正直に書いているか</li>
+</ul>
+</div>
+<p>虚偽の内容を書くのは論外ですが、それ以前に「うっかりの誤記」が不合格の理由になることがあります。審査の仕組み上、申込内容と信用情報・本人確認書類が食い違うと、確認が取れないまま否決されることがあるためです。</p>
+<h2>最初の限度額について</h2>
+<p>初めてのカードの利用限度額は、低めに設定されるのが普通です。これは「信用が低い」というより、利用実績がまだ無い状態での標準的な扱いです。限度額は、支払いを続ける中で見直しの対象になります。最初から高い限度額を希望して申し込むより、確実に通して実績を作る方が先です。</p>
+<div class="summary-box">
+<div class="box-title">このページのまとめ</div>
+<p>初めての審査は、正確な申込内容と本人確認書類との一致が土台です。条件は<a href="../compare/">比較のページ</a>で属性に合うものを選び、申し込む前に<a href="../campaign/">キャンペーン条件の読み方</a>も確認しておくと、数字の見かけに惑わされません。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../mechanism/">審査は何を見るか</a><a href="../compare/">条件で整理したカード比較</a><a href="../faq/">困りごと・FAQ</a>
+</div>
+<p class="checked-note">掲載内容は2026年12月5日時点の確認に基づきます。申込条件はカードごとに異なるため、各カード会社の公式ページで確認してください。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">審査の不安、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../mechanism/">審査は何を見るか</a>
+<a href="../first/">初めての人の審査</a>
+<a href="../student/">学生の審査</a>
+<a href="../partner/">主婦・パート・無職の審査</a>
+<a href="../retry/">落ちた後の立て直し</a>
+<a href="../compare/">条件で整理したカード比較</a>
+<a href="../campaign/">キャンペーン条件の読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../about/">運営者について</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../search/">サイト内検索</a>
+</nav>
+<p>このサイトは、クレジットカードの審査への不安を整理する個人運営の検証ノートです。掲載情報は確認時点のもので、年会費やキャンペーン条件は変わることがあります。申し込みの前に、各カード会社の公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
