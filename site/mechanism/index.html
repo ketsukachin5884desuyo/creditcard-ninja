@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --plum:#2A2138; --plum2:#453A5E; --silver:#C9CBD4; --silver-bg:#F2F2F5;
+  --line:#D5D6DE; --ink:#26262E; --muted:#63636F; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--silver-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--plum2)}
+header.site-head{background:var(--plum);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+.crumbs{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.crumbs a{color:var(--plum2)}
+.date-line{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+h1{font-size:25px;line-height:1.5;color:var(--plum);margin:6px 0 12px}
+h2{font-size:19px;color:var(--plum);border-left:5px solid var(--silver);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--plum2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E9EAF0;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--plum);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--silver);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--plum2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--plum);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--silver);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--plum);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--plum2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+dl.faq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:14px 0}
+dl.faq dt{font-weight:700;color:var(--plum);margin:14px 0 4px}
+dl.faq dd{margin:0 0 14px}
+.search-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.search-box input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--silver);border-radius:8px}
+.page-list{list-style:none;margin:14px 0;padding:0}
+.page-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.page-list .pl-title{font-weight:700}
+.page-list .pl-desc{font-size:13.5px;color:var(--muted)}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--plum);color:#EDEEF2;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#EDEEF2;text-decoration:none}
+footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
+</style>
+<title>審査は何を見るか｜審査の不安、ほんとのところ</title>
+<meta content="クレジットカードの審査で見られる3つの情報（属性情報・信用情報・申込履歴）と、落ちる理由の整理、信用情報機関の役割を、断定を避けて正確に説明します。" name="description"/>
+<link href="https://card-shinsa.nomaki.jp/mechanism/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="審査は何を見るか｜審査の不安、ほんとのところ" property="og:title"/>
+<meta content="クレジットカードの審査で見られる3つの情報（属性情報・信用情報・申込履歴）と、落ちる理由の整理、信用情報機関の役割を、断定を避けて正確に説明します。" property="og:description"/>
+<meta content="https://card-shinsa.nomaki.jp/mechanism/" property="og:url"/>
+<meta content="審査の不安、ほんとのところ" property="og:site_name"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "審査の不安、ほんとのところ",
+   "url": "https://card-shinsa.nomaki.jp/"
+  },
+  {
+   "@type": "WebPage",
+   "name": "審査は何を見るか｜審査の不安、ほんとのところ",
+   "description": "クレジットカードの審査で見られる3つの情報（属性情報・信用情報・申込履歴）と、落ちる理由の整理、信用情報機関の役割を、断定を避けて正確に説明します。",
+   "url": "https://card-shinsa.nomaki.jp/mechanism/",
+   "datePublished": "2026-12-05",
+   "dateModified": "2026-12-05",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "審査の不安、ほんとのところ",
+    "url": "https://card-shinsa.nomaki.jp/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://card-shinsa.nomaki.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "審査は何を見るか",
+     "item": "https://card-shinsa.nomaki.jp/mechanism/"
+    }
+   ]
+  }
+ ]
+}
+</script></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
+<div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
+<nav>
+<a href="../mechanism/">審査の仕組み</a>
+<a href="../first/">初めての人</a>
+<a href="../student/">学生</a>
+<a href="../partner/">主婦・パート・無職</a>
+<a href="../retry/">落ちた後</a>
+<a href="../compare/">条件別カード比較</a>
+<a href="../campaign/">キャンペーンの読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../search/">サイト内検索</a>
+<a href="../about/">運営者について</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="クレジットカードの審査で見られる3つの情報（属性情報・信用情報・申込履歴）と、落ちる理由の整理、信用情報機関の役割を、断定を避けて正確に説明します。" data-page="mechanism" data-title="審査は何を見るか｜審査の不安、ほんとのところ">
+<nav class="crumbs"><a href="../">トップ</a> ＞ 審査は何を見るか</nav>
+<h1>審査は何を見るか</h1>
+<p class="date-line">公開日：2026年12月5日／更新日：2026年12月5日</p>
+<p class="lead">カード会社が審査の基準を公表することはありません。ただし、審査で参照される情報の種類は知られています。このページでは「何を見られるか」を3つの情報に分けて整理します。ここが分かると、属性別のページの内容が理解しやすくなります。</p>
+<h2>見られる情報は大きく3つ</h2>
+<table class="fact-table">
+<tr><th>情報の種類</th><th>中身</th><th>どこから来るか</th></tr>
+<tr><td>属性情報</td><td>年齢、職業、勤務先、勤続年数、年収、居住形態、家族構成など</td><td>申込書（申込フォーム）に自分で書いた内容</td></tr>
+<tr><td>信用情報</td><td>他のカードやローンの契約状況、支払いの履歴、延滞の有無など</td><td>信用情報機関に登録された記録</td></tr>
+<tr><td>申込履歴</td><td>いつ、どの会社に申し込んだかという記録</td><td>信用情報機関に登録された記録</td></tr>
+</table>
+<p>審査は、この3つを組み合わせて「貸したお金をきちんと返してもらえそうか」を判断する手続きです。多くの会社では機械的なスコアリング（項目ごとの点数付け）が使われているとされますが、配点の内訳は公表されていません。だから「この条件なら通る」という言い切りは、誰にもできないはずの話です。</p>
+<h2>信用情報機関とは</h2>
+<p>日本には、CIC、JICC（日本信用情報機構）、全国銀行個人信用情報センターの3つの信用情報機関があります。カード会社は申し込みを受けると、加盟する機関に申込者の信用情報を照会します。過去に支払いの延滞があった、短期間に何社も申し込んだ、といった事実は、ここを通じて他の会社からも見える状態になっています。</p>
+<p>自分の信用情報は、本人であれば各機関に開示を請求して確認できます。具体的な手順は<a href="../retry/">落ちた後の立て直し</a>のページにまとめました。</p>
+<h2>落ちる理由として整理できるもの</h2>
+<p>審査に落ちても、理由は教えてもらえません。ただ、一般的に理由になりやすいものは整理できます。</p>
+<ul class="key-list">
+<li><strong>申込内容の不備・誤記</strong> ― 住所や勤務先の書き間違い、現住所と本人確認書類の住所の不一致など。意外に多い落とし穴です。</li>
+<li><strong>短期間の多重申込</strong> ― 申込履歴は信用情報に残ります。短い期間に何社も申し込むと、それ自体がマイナスに見られやすくなります。</li>
+<li><strong>支払いの延滞履歴</strong> ― カードやローンだけでなく、携帯電話の端末代金の分割払いなども信用情報の対象です。</li>
+<li><strong>収入と希望条件の釣り合いの悪さ</strong> ― 収入に対して高すぎる限度額の希望など。</li>
+<li><strong>信用情報がまったく無い状態</strong> ― 過去にカードやローンの利用が一切ない場合も、判断材料が無いために慎重に見られることがあります。</li>
+</ul>
+<div class="summary-box">
+<div class="box-title">このページのまとめ</div>
+<p>審査は「属性情報」「信用情報」「申込履歴」の3つで見られます。基準の内訳は非公開なので、結果を約束する案内は信用しないこと。自分で動かせるのは、申込内容を正確に書くことと、申込の間隔を空けること、この2つが中心です。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../first/">初めての人の審査</a><a href="../retry/">落ちた後の立て直し</a><a href="../compare/">条件で整理したカード比較</a>
+</div>
+<p class="checked-note">掲載内容は2026年12月5日時点の確認に基づきます。信用情報機関の取り扱いは各機関の公式ページでも確認できます。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">審査の不安、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../mechanism/">審査は何を見るか</a>
+<a href="../first/">初めての人の審査</a>
+<a href="../student/">学生の審査</a>
+<a href="../partner/">主婦・パート・無職の審査</a>
+<a href="../retry/">落ちた後の立て直し</a>
+<a href="../compare/">条件で整理したカード比較</a>
+<a href="../campaign/">キャンペーン条件の読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../about/">運営者について</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../search/">サイト内検索</a>
+</nav>
+<p>このサイトは、クレジットカードの審査への不安を整理する個人運営の検証ノートです。掲載情報は確認時点のもので、年会費やキャンペーン条件は変わることがあります。申し込みの前に、各カード会社の公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
