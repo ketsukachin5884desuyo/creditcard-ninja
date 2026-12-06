@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --plum:#2A2138; --plum2:#453A5E; --silver:#C9CBD4; --silver-bg:#F2F2F5;
+  --line:#D5D6DE; --ink:#26262E; --muted:#63636F; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--silver-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--plum2)}
+header.site-head{background:var(--plum);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+.crumbs{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.crumbs a{color:var(--plum2)}
+.date-line{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+h1{font-size:25px;line-height:1.5;color:var(--plum);margin:6px 0 12px}
+h2{font-size:19px;color:var(--plum);border-left:5px solid var(--silver);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--plum2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E9EAF0;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--plum);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--silver);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--plum2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--plum);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--silver);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--plum);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--plum2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+dl.faq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:14px 0}
+dl.faq dt{font-weight:700;color:var(--plum);margin:14px 0 4px}
+dl.faq dd{margin:0 0 14px}
+.search-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.search-box input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--silver);border-radius:8px}
+.page-list{list-style:none;margin:14px 0;padding:0}
+.page-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.page-list .pl-title{font-weight:700}
+.page-list .pl-desc{font-size:13.5px;color:var(--muted)}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--plum);color:#EDEEF2;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#EDEEF2;text-decoration:none}
+footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
+</style>
+<title>キャンペーン条件の読み方｜審査の不安、ほんとのところ</title>
+<meta content="入会キャンペーンの「最大◯%」表示の落とし穴。対象期間・対象店舗・上限・進呈時期・支払い方法の条件など、申し込む前に確認すべき条件の読み方を整理します。" name="description"/>
+<link href="https://card-shinsa.nomaki.jp/campaign/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="キャンペーン条件の読み方｜審査の不安、ほんとのところ" property="og:title"/>
+<meta content="入会キャンペーンの「最大◯%」表示の落とし穴。対象期間・対象店舗・上限・進呈時期・支払い方法の条件など、申し込む前に確認すべき条件の読み方を整理します。" property="og:description"/>
+<meta content="https://card-shinsa.nomaki.jp/campaign/" property="og:url"/>
+<meta content="審査の不安、ほんとのところ" property="og:site_name"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "審査の不安、ほんとのところ",
+   "url": "https://card-shinsa.nomaki.jp/"
+  },
+  {
+   "@type": "WebPage",
+   "name": "キャンペーン条件の読み方｜審査の不安、ほんとのところ",
+   "description": "入会キャンペーンの「最大◯%」表示の落とし穴。対象期間・対象店舗・上限・進呈時期・支払い方法の条件など、申し込む前に確認すべき条件の読み方を整理します。",
+   "url": "https://card-shinsa.nomaki.jp/campaign/",
+   "datePublished": "2026-12-05",
+   "dateModified": "2026-12-05",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "審査の不安、ほんとのところ",
+    "url": "https://card-shinsa.nomaki.jp/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://card-shinsa.nomaki.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "キャンペーン条件の読み方",
+     "item": "https://card-shinsa.nomaki.jp/campaign/"
+    }
+   ]
+  }
+ ]
+}
+</script></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
+<div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
+<nav>
+<a href="../mechanism/">審査の仕組み</a>
+<a href="../first/">初めての人</a>
+<a href="../student/">学生</a>
+<a href="../partner/">主婦・パート・無職</a>
+<a href="../retry/">落ちた後</a>
+<a href="../compare/">条件別カード比較</a>
+<a href="../campaign/">キャンペーンの読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../search/">サイト内検索</a>
+<a href="../about/">運営者について</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="入会キャンペーンの「最大◯%」表示の落とし穴。対象期間・対象店舗・上限・進呈時期・支払い方法の条件など、申し込む前に確認すべき条件の読み方を整理します。" data-page="campaign" data-title="キャンペーン条件の読み方｜審査の不安、ほんとのところ">
+<nav class="crumbs"><a href="../">トップ</a> ＞ キャンペーン条件の読み方</nav>
+<h1>キャンペーン条件の読み方</h1>
+<p class="date-line">公開日：2026年12月5日／更新日：2026年12月5日</p>
+<p class="lead">「最大◯◯%還元」「◯◯円相当プレゼント」。入会キャンペーンの数字は大きく見えますが、その数字がそのまま自分のものになるケースは多くありません。条件の読み方を知っておくと、キャンペーンに振り回されてカードを選ぶことがなくなります。</p>
+<h2>「最大」が付くときの内訳</h2>
+<ul class="key-list">
+<li><strong>対象が限られている</strong> ― 特定の店舗・サービスでの利用分だけが高い還元率で、普段の買い物は通常率、という組み合わせが典型的です。</li>
+<li><strong>期間が限られている</strong> ― 入会後◯か月間だけ、といった期限付きの上乗せが多くあります。</li>
+<li><strong>上限がある</strong> ― もらえるポイントに上限があり、大きな買い物をしても上限以上は増えません。</li>
+<li><strong>条件が積み重なっている</strong> ― アプリ登録、利用額の達成、支払い方法の設定など、複数の条件を全部満たして初めて「最大」に届く設計がよくあります。</li>
+</ul>
+<h2>申し込む前に見る場所</h2>
+<table class="fact-table">
+<tr><th>確認する場所</th><th>見ること</th></tr>
+<tr><td>キャンペーンの詳細・注意事項</td><td>対象期間、対象外の利用（電子マネーのチャージなど）、ポイントの進呈時期と有効期限</td></tr>
+<tr><td>年会費の欄</td><td>初年度無料の場合、2年目からいくらかかるか</td></tr>
+<tr><td>支払い方法の初期設定</td><td>リボ払いが初期設定や条件になっていないか</td></tr>
+<tr><td>還元率の説明</td><td>「最大」の内訳。通常利用時の還元率はいくらか</td></tr>
+</table>
+<h2>還元率の「最強」を追わない理由</h2>
+<p>還元率は、使う店と使い方で実質が変わります。特定のコンビニやネット通販でだけ高い数字が出るカードより、自分の普段の支出に合った通常還元率の方が、結果として得になることがよくあります。キャンペーンは「もらえたら嬉しい上乗せ」くらいに割り切って、本体は年会費と通常の条件で選ぶ方が、長い付き合いでは失敗が少なくなります。</p>
+<div class="summary-box">
+<div class="box-title">このページのまとめ</div>
+<p>大きな数字ほど、条件の積み重ねでできています。詳細ページの注意事項まで読んで、「自分が実際に満たせる条件での数字」に直してから比べること。それがキャンペーンの正しい読み方です。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../compare/">条件で整理したカード比較</a><a href="../first/">初めての人の審査</a><a href="../faq/">困りごと・FAQ</a>
+</div>
+<p class="checked-note">掲載内容は2026年12月5日時点の確認に基づきます。キャンペーン条件は各カード会社の公式ページで最新の内容を確認してください。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">審査の不安、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../mechanism/">審査は何を見るか</a>
+<a href="../first/">初めての人の審査</a>
+<a href="../student/">学生の審査</a>
+<a href="../partner/">主婦・パート・無職の審査</a>
+<a href="../retry/">落ちた後の立て直し</a>
+<a href="../compare/">条件で整理したカード比較</a>
+<a href="../campaign/">キャンペーン条件の読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../about/">運営者について</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../search/">サイト内検索</a>
+</nav>
+<p>このサイトは、クレジットカードの審査への不安を整理する個人運営の検証ノートです。掲載情報は確認時点のもので、年会費やキャンペーン条件は変わることがあります。申し込みの前に、各カード会社の公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
