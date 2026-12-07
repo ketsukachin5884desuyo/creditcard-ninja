@@ -18,6 +18,12 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+header.site-head nav.quick-bar{display:none}
+@media(max-width:639px){
+header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
+header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
+body{padding-bottom:56px}
+}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -140,6 +146,13 @@ footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
 <a href="../search/">サイト内検索</a>
 <a href="../about/">運営者について</a>
 </nav>
+<nav aria-label="クイックナビ" class="quick-bar">
+<a href="../">トップ</a>
+<a href="../compare/">カード比較</a>
+<a href="../retry/">落ちた後</a>
+<a href="../faq/">FAQ</a>
+<a href="../search/">検索</a>
+</nav>
 </header>
 <main>
 <section class="active" data-desc="「審査の不安、ほんとのところ」の運営者情報、サイトの方針、情報の出どころと確認日の扱い、アフィリエイト広告（PR）の開示、連絡先を明記します。" data-page="about" data-title="運営者について｜審査の不安、ほんとのところ">
@@ -156,14 +169,14 @@ footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
 <h2>なぜこのサイトを作ったか</h2>
 <p>運営者は以前、クレジットカードの比較サイトを運営していたことがあります。そのサイトはアフィリエイトの成果を先に置いた作りで、キャンペーンや条件の更新も手作業だったため、情報が古くなるにつれて手が回らなくなり、やがて更新が止まりました。その反省から、このサイトでは3つのことを決めています。</p>
 <ul class="key-list">
-<li>入口は「おすすめ」ではなく「審査の不安」に置く</li>
+<li>入口は「審査の不安」に置く</li>
 <li>キャンペーンや条件の情報には確認日を明記し、定期的に見直す</li>
-<li>「審査なし」「無条件で通る」といった、正確でない売り文句を使わない</li>
+<li>表現は、各カード会社の公式の案内に沿った正確な言い方にそろえる</li>
 </ul>
 <h2>情報の出どころと扱い</h2>
-<p>審査の仕組みについては、信用情報機関や公的機関の公開情報を土台にしています。カードの条件（年会費・還元率・キャンペーン）は変わりやすいため、具体的な数字を載せる場合は確認日を併記し、最終的には各カード会社の公式ページでの確認を案内しています。確認できていない数字は載せません。</p>
+<p>審査の仕組みについては、信用情報機関や公的機関の公開情報を土台にしています。カードの条件（年会費・還元率・キャンペーン）は変わりやすいため、具体的な数字を載せる場合は確認日を併記し、最終的には各カード会社の公式ページでの確認を案内しています。数字は、確認できたものだけを、確認日と一緒に載せます。</p>
 <h2>広告について（PR開示）</h2>
-<p>このサイトには、アフィリエイト広告（PRリンク）が含まれる場合があります。広告の有無や成果報酬の額によって、審査の仕組みの説明や、比較表での扱いを変えることはしません。比較表に載せていないカードがあるのは、案内の仕組みが用意されていないためであり、カードの優劣によるものではありません。</p>
+<p>このサイトには、アフィリエイト広告（PRリンク）が含まれる場合があります。審査の仕組みの説明や、比較表での扱いは、広告の有無や成果報酬の額にかかわらず、確認した事実のとおりに書きます。比較表に載せていないカードがあるのは、案内の仕組みが用意されていないためであり、カードの優劣によるものではありません。</p>
 <h2>プライバシーについて</h2>
 <p>個人情報の取り扱いは<a href="../privacy/">プライバシーポリシー</a>にまとめています。</p>
 <div class="rel-links">
