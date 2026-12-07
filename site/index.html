@@ -18,6 +18,12 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+header.site-head nav.quick-bar{display:none}
+@media(max-width:639px){
+header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
+header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
+body{padding-bottom:56px}
+}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -134,12 +140,19 @@ footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
 <a href="search/">サイト内検索</a>
 <a href="about/">運営者について</a>
 </nav>
+<nav aria-label="クイックナビ" class="quick-bar">
+<a href="./">トップ</a>
+<a href="compare/">カード比較</a>
+<a href="retry/">落ちた後</a>
+<a href="faq/">FAQ</a>
+<a href="search/">検索</a>
+</nav>
 </header>
 <main>
 <section class="active" data-desc="クレジットカードの審査に通るか不安な人のための検証サイト。審査で何を見られるか、初めて・学生・主婦・パート・過去に落ちた人など属性ごとの不安の中身と備え方を整理します。" data-page="top" data-title="審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する">
 <h1>「審査に通るか不安」で検索した人のために</h1>
 <p class="date-line">公開日：2026年12月7日／更新日：2026年12月7日</p>
-<p class="lead">このサイトは、おすすめランキングのサイトではありません。クレジットカードを作るときにいちばん引っかかる「審査に通るかどうか」について、何を見られるのか、属性ごとに不安の中身がどう違うのか、落ちたときはどう立て直すのかを、順番に整理していく検証ノートです。</p>
+<p class="lead">クレジットカードを作るときにいちばん引っかかる「審査に通るかどうか」について、何を見られるのか、属性ごとに不安の中身がどう違うのか、落ちたときはどう立て直すのかを、順番に整理していく検証ノートです。</p>
 <h2>まず、自分の属性から入ってください</h2>
 <p>審査の不安は、置かれた立場によって中身がまったく違います。当てはまる入口を選んでください。</p>
 <div class="card-grid">
@@ -171,13 +184,13 @@ footer p{font-size:12.5px;color:#A9ABBA;max-width:880px}
 <h2>このサイトの物差し</h2>
 <ul class="key-list">
 <li><strong>審査の仕組みから書く</strong> ― 属性情報・信用情報・申込履歴の3つで、審査の見られ方を説明します。</li>
-<li><strong>断定しない</strong> ― 「通りやすい」は条件の整理として書き、結果を約束する書き方はしません。</li>
+<li><strong>条件で整理する</strong> ― 「通りやすい」は条件の整理として書き、結果は各社の審査で決まるものとして扱います。</li>
 <li><strong>数字には確認日を付ける</strong> ― 年会費やキャンペーン条件は変わりやすいので、確認した日付を明記します。</li>
 <li><strong>比較は検証のあと</strong> ― カードの比較表は、仕組みと属性別の整理を読んだあとに置いています。</li>
 </ul>
 <div class="warn">
 <div class="box-title">最初に書いておくこと</div>
-<p>審査のないクレジットカードはありません。「審査なし」「無条件で通る」とうたう案内は、その時点で疑ってかかるべきものです。このサイトでは、そういう書き方をしません。正確に書くこと自体が、このテーマでは信用になると考えています。</p>
+<p>審査のないクレジットカードはありません。「審査なし」「無条件で通る」とうたう案内は、その時点で疑ってかかるべきものです。このサイトでは、正確に書くことを大切にしています。正確さ自体が、このテーマでは信用になると考えています。</p>
 </div>
 <h2>読む順番に迷ったら</h2>
 <p>まずは<a href="mechanism/">審査は何を見るか</a>で全体像をつかみ、次に自分の属性のページへ進むのがおすすめです。カードを比べたい人は<a href="compare/">条件で整理したカード比較</a>へ。申し込みの前に、<a href="campaign/">キャンペーン条件の読み方</a>も一度読んでおくと、「最大◯%」の数字に振り回されずに済みます。</p>
