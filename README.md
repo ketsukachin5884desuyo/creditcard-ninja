@@ -8,3 +8,5 @@
 - デプロイ：`main` への push で GitHub Actions（`.github/workflows/deploy.yml`）が `site/` を curl FTPS で Ninja サーバーへアップロードする
 - 必要な Secrets：`FTP_SERVER` / `FTP_USERNAME` / `FTP_PASSWORD`（スペース取得後に登録する。未登録の間はデプロイを実行しない）
 - 正本と分割スクリプト：`~/workspace/creditcard-site/`（split/）
+
+<!-- deploy retrigger 2026-12-08 -->
