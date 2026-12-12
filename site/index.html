@@ -61,7 +61,7 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
 .scene-card .scene-num{font-size:12px;font-weight:700;color:var(--plum2);letter-spacing:.08em}
 .scene-card h3{margin:4px 0 6px;font-size:19px}
 .scene-card p{font-size:15.5px;margin:4px 0}
-.scene-card a{font-weight:700;display:inline-block;padding:6px 2px}
+.scene-card a{display:block;text-align:center;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:12px 10px;border-radius:8px;margin-top:10px}
 .scene-card a::before{content:"▶ ";color:var(--plum2);font-size:.82em}
 .mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
 @media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
@@ -70,7 +70,8 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
 .mini-card .mini-icon svg{width:44px;height:44px;display:block}
 .mini-card .mini-title{font-weight:800;font-size:18px;color:var(--plum);margin:2px 0 6px}
 .mini-card p{font-size:14.5px;margin:4px 0;text-align:left}
-.mini-card a{font-weight:700;display:inline-block;padding:6px 2px}
+.mini-card a{display:block;text-align:center;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:12px 10px;border-radius:8px;margin-top:10px}
+.cta-btn{display:block;text-align:center;background:var(--plum);color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;margin:18px 0}
 .mini-card a::before{content:"▶ ";color:var(--plum2);font-size:.82em}
 .hl{background:linear-gradient(transparent 58%, #F6DEDE 58%);padding:0 2px;font-weight:700}
 .u-line{text-decoration:underline;text-decoration-color:#B4656F;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700}
@@ -171,11 +172,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
 <nav>
 <a href="mechanism/">審査の仕組み</a>
-<a href="first/">初めての人</a>
-<a href="student/">学生</a>
-<a href="partner/">主婦・パート・無職</a>
-<a href="retry/">落ちた後</a>
-<a href="compare/">条件別カード比較</a>
+<a href="first/">初めての人の審査</a>
+<a href="student/">学生の審査</a>
+<a href="partner/">主婦・パート・無職の審査</a>
+<a href="retry/">落ちた後の立て直し</a>
+<a href="compare/">条件で整理したカード比較</a>
 <a href="campaign/">キャンペーンの読み方</a>
 <a href="faq/">困りごと・FAQ</a>
 <a href="search/">サイト内検索</a>
@@ -192,9 +193,13 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <main>
 <section class="active" data-desc="クレジットカードの審査に通るか不安な人のための検証サイト。審査で何を見られるか、初めて・学生・主婦・パート・過去に落ちた人など属性ごとの不安の中身と備え方を整理します。" data-page="top" data-title="審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する">
 <h1>「審査に通るか不安」で検索した人のために</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月7日</p>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月13日</p>
 <p class="lead">クレジットカードを作るとき、多くの人が気になるのが「審査に通るかどうか」です。</p>
 <p>審査ではどのような情報が確認されるのか、自分の属性によってどんな点に注意すればよいのか、審査に落ちた場合は何を確認すればよいのか。このサイトでは、そうした疑問を順番に整理していく検証ノートです。</p>
+<div class="point-box">
+<div class="box-title">運営者情報・情報の正確性・免責事項</div>
+<p>このサイトは管理人（個人運営）が運営しています。審査の仕組みはCIC、日本信用情報機構（JICC）、全国銀行個人信用情報センター（KSC）など信用情報機関の公開情報をもとに整理し、数字や条件には確認日を付けています。審査基準は各カード会社が定めるもので、掲載内容は審査の結果を約束するものではありません。申し込みの前には、各カード会社の公式ページで最新の条件をご確認ください。詳しくは<a href="about/">このサイトについて（運営者情報）</a>と<a href="privacy/">プライバシーポリシー（免責事項）</a>をご覧ください。</p>
+</div>
 <h2>まず、自分の属性から入ってください</h2>
 <p>審査に対する不安は、年齢や職業、収入、これまでのカード利用経験などによって異なります。自分に近い入口から読んでみてください。</p>
 <div class="card-grid">
