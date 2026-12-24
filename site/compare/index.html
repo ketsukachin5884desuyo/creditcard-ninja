@@ -18,12 +18,6 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
-header.site-head nav.quick-bar{display:none}
-@media(max-width:639px){
-header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
-header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
-body{padding-bottom:56px}
-}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -97,6 +91,18 @@ footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 footer nav a{color:#EDEEF2;text-decoration:none}
 footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>条件で整理したカード比較｜申込条件の目安（年齢・属性）・表の読み方｜審査の不安、ほんとのところ</title>
 <meta content="審査の不安がある人向けに、申込を案内できるカードを属性との相性で整理した比較表。年会費・発行スピード・対象条件は公式ページでの確認を案内し、リンクの有無で順位を変えない方針を明記します。" name="description"/>
@@ -121,7 +127,7 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
    "description": "審査の不安がある人向けに、申込を案内できるカードを属性との相性で整理した比較表。年会費・発行スピード・対象条件は公式ページでの確認を案内し、リンクの有無で順位を変えない方針を明記します。",
    "url": "https://cardshinsa.nomaki.jp/compare/",
    "datePublished": "2026-12-07",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-25",
    "isPartOf": {
     "@type": "WebSite",
     "name": "審査の不安、ほんとのところ",
@@ -188,42 +194,35 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="../search/">サイト内検索</a>
 <a href="../about/">このサイトについて</a>
 </nav>
-<nav aria-label="クイックナビ" class="quick-bar">
-<a href="../">トップ</a>
-<a href="../compare/">カード比較</a>
-<a href="../retry/">落ちた後</a>
-<a href="../faq/">FAQ</a>
-<a href="../search/">検索</a>
-</nav>
 </header>
 <main>
 <section class="active" data-desc="審査の不安がある人向けに、申込を案内できるカードを属性との相性で整理した比較表。年会費・発行スピード・対象条件は公式ページでの確認を案内し、リンクの有無で順位を変えない方針を明記します。" data-page="compare" data-title="条件で整理したカード比較｜申込条件の目安（年齢・属性）・表の読み方｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ 条件で整理したカード比較</nav>
 <h1>条件で整理したカード比較</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月13日</p>
-<p class="lead">この表は「おすすめ順位」ではありません。審査の不安がある人が、自分の属性に合う申込先を探すための整理表です。並び順は属性との相性の説明順で、優劣ではありません。</p>
-<h2>表の読み方</h2>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>この表は、属性との相性で申込先を探すための整理表です。</li><li>年会費やキャンペーン条件は、公式ページで最新の内容を確認します。</li><li>申し込む前に、属性・条件・申込間隔の3点を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">表の読み方</a></li><li><a href="#sec-2">有名なのに載っていないカードについて</a></li></ol></nav>
+<p class="lead">この表は、審査の不安がある人が自分の属性に合う申込先を探すための整理表です。並び順は属性との相性の説明順です。</p>
+<h2 id="sec-1">表の読み方</h2>
 <ul class="key-list">
-<li>載せているのは、このサイトから申込ページへ案内できるカードです。載っていない有名なカードが劣っているという意味ではありません。</li>
+<li>載せているのは、このサイトから申込ページへ案内できるカードです。載せていないカードにも、それぞれの良さがあります。</li>
 <li>年会費・発行スピード・キャンペーン条件は変わりやすいため、この表には固定の数字を書き込んでいません。申し込む前に、各カードの公式ページで最新の条件と確認日を見てください。</li>
-<li>「相性」は一般的な傾向の整理で、審査の結果を約束するものではありません。</li>
+<li>「相性」は一般的な傾向の整理です。審査の結果は各カード会社の判断によります。</li>
 </ul>
 <h3>カード比較表（申込条件の目安つき）</h3>
 <table class="fact-table">
-<tr><th>カード</th><th>発行元</th><th>相性の説明</th><th>申込条件の目安（年齢・属性）</th></tr>
-<tr><td>エポスカード</td><td>エポスカード（マルイグループ）</td><td>初めての1枚や若年層の申込が多いカード。マルイの店舗で受け取る形の発行にも対応しています。</td><td>若年層・初めての申込が多い層向け。年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>JCBカード</td><td>ジェーシービー（本体発行）</td><td>日本の国際ブランド本体のカード。銀行系の堅いイメージで探す人の候補になります。</td><td>年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>三井ショッピングパークカード《セゾン》</td><td>クレディセゾン</td><td>ららぽーとなど三井の商業施設を使う人向けのセゾン提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>セゾンの提携カード各種</td><td>クレディセゾンほか</td><td>店舗・施設ごとに提携カードがあり、よく使う店のカードから入りやすい顔ぶれです。</td><td>提携先ごとに条件が分かれます。年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>TOKYU CARD</td><td>東急カード</td><td>東急線沿線の利用が多い人向け。沿線の生活圏に根ざした提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>JAカード</td><td>JAバンク</td><td>JAの口座を持つ人向け。地域の金融機関の窓口で相談しながら作りたい人の候補です。</td><td>JAの口座を持つ人向け。年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>Nexus Card</td><td>Nexus Card</td><td>審査に不安がある層の受け皿として案内されることの多いカードです。条件は公式ページで必ず確認してください。</td><td>年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>dカード GOLD U</td><td>NTTドコモ</td><td>若年層向けとされるゴールドカード。ドコモの回線契約がある人の候補になります。</td><td>若年層向けとされます。対象年齢・属性は公式ページで確認</td></tr>
-<tr><td>コスモ・ザ・カード・オーパス</td><td>イオンフィナンシャルサービス</td><td>コスモ石油のガソリンスタンドを使う人向けの提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td></tr>
-<tr><td>法人・ETC系カード</td><td>各社</td><td>個人事業主・法人向けの枠です。請求書払いやETC利用など、個人向けとは別の審査の土俵になります。</td><td>個人事業主・法人向け。個人向けとは別の条件です。詳細は公式ページで確認</td></tr>
+<tr><th>カード</th><th>発行元</th><th>相性の説明</th><th>申込条件の目安（年齢・属性）</th><th>公式で条件を見る</th></tr>
+<tr><td>エポスカード</td><td>エポスカード（マルイグループ）</td><td>初めての1枚や若年層の申込が多いカード。マルイの店舗で受け取る形の発行にも対応しています。</td><td>若年層・初めての申込が多い層向け。年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-epos --><span class="exit-slot" data-exit="a8-epos">公式ページで条件を確認</span></td></tr>
+<tr><td>JCBカード</td><td>ジェーシービー（本体発行）</td><td>日本の国際ブランド本体のカード。銀行系の堅いイメージで探す人の候補になります。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:vc-jcb --><span class="exit-slot" data-exit="vc-jcb">公式ページで条件を確認</span></td></tr>
+<tr><td>三井ショッピングパークカード《セゾン》</td><td>クレディセゾン</td><td>ららぽーとなど三井の商業施設を使う人向けのセゾン提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-mitsui-saison --><span class="exit-slot" data-exit="a8-mitsui-saison">公式ページで条件を確認</span></td></tr>
+<tr><td>セゾンの提携カード各種</td><td>クレディセゾンほか</td><td>店舗・施設ごとに提携カードがあり、よく使う店のカードから入りやすい顔ぶれです。</td><td>提携先ごとに条件が分かれます。年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-saison-partner --><span class="exit-slot" data-exit="a8-saison-partner">公式ページで条件を確認</span></td></tr>
+<tr><td>TOKYU CARD</td><td>東急カード</td><td>東急線沿線の利用が多い人向け。沿線の生活圏に根ざした提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-tokyu --><span class="exit-slot" data-exit="a8-tokyu">公式ページで条件を確認</span></td></tr>
+<tr><td>JAカード</td><td>JAバンク</td><td>JAの口座を持つ人向け。地域の金融機関の窓口で相談しながら作りたい人の候補です。</td><td>JAの口座を持つ人向け。年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-ja --><span class="exit-slot" data-exit="a8-ja">公式ページで条件を確認</span></td></tr>
+<tr><td>Nexus Card</td><td>Nexus Card</td><td>審査に不安がある層の受け皿として案内されることの多いカードです。条件は公式ページで必ず確認してください。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-nexus --><span class="exit-slot" data-exit="a8-nexus">公式ページで条件を確認</span></td></tr>
+<tr><td>dカード GOLD U</td><td>NTTドコモ</td><td>若年層向けとされるゴールドカード。ドコモの回線契約がある人の候補になります。</td><td>若年層向けとされます。対象年齢・属性は公式ページで確認</td><td><!-- exit:a8-dcard-gold-u --><span class="exit-slot" data-exit="a8-dcard-gold-u">公式ページで条件を確認</span></td></tr>
+<tr><td>コスモ・ザ・カード・オーパス</td><td>イオンフィナンシャルサービス</td><td>コスモ石油のガソリンスタンドを使う人向けの提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:vc-cosmo --><span class="exit-slot" data-exit="vc-cosmo">公式ページで条件を確認</span></td></tr>
+<tr><td>法人・ETC系カード</td><td>各社</td><td>個人事業主・法人向けの枠です。請求書払いやETC利用など、個人向けとは別の審査の土俵になります。</td><td>個人事業主・法人向け。個人向けとは別の条件です。詳細は公式ページで確認</td><td><!-- exit:etc-corporate --><span class="exit-slot" data-exit="etc-corporate">公式ページで条件を確認</span></td></tr>
 </table>
-<p class="checked-note">顔ぶれと申込プログラムの確認日：2026年12月5日（A8.netおよびバリューコマースのプログラム掲載状況で確認）。「申込条件の目安」列は、多くのカードで申込条件が18歳以上（高校生を除く）であるという制度の目安（2026年12月6日確認）をもとに整理したもので、カード個別の年齢・属性条件は各カード会社の公式ページで確認してください。カード自体の年会費・還元率・キャンペーン条件も、各カード会社の公式ページで最新の内容を確認してください。</p>
-<h2>有名なのに載っていないカードについて</h2>
+<p class="checked-note">「公式で条件を見る」列は、提携の承認が済んだカードから順に公式ページへの案内を置く場所です。承認までは、各カード会社の公式ページで最新の条件を確認してください。顔ぶれと申込プログラムの確認日：2026年12月5日（A8.netおよびバリューコマースのプログラム掲載状況で確認）。「申込条件の目安」列は、多くのカードで申込条件が18歳以上（高校生を除く）であるという制度の目安（2026年12月6日確認）をもとに整理したもので、カード個別の年齢・属性条件は各カード会社の公式ページで確認してください。カード自体の年会費・還元率・キャンペーン条件も、各カード会社の公式ページで最新の内容を確認してください。</p>
+<h2 id="sec-2">有名なのに載っていないカードについて</h2>
 <p>検索でよく出てくる大手カードの中には、このサイトから申込を案内する仕組みが用意されていないものがあります。そのため表には載せていませんが、知識として知っておく分には、審査の仕組みのページの内容はどのカードでも共通です。説明の内容は、案内の有無にかかわらず、確認した事実のとおりに書きます。</p>
 <div class="summary-box">
 <div class="box-title">申し込む前の3点確認</div>
@@ -242,20 +241,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <footer>
 <div class="foot-name">審査の不安、ほんとのところ</div>
 <nav>
-<a href="../">トップ</a>
-<a href="../mechanism/">審査は何を見るか</a>
-<a href="../first/">初めての人の審査</a>
-<a href="../student/">学生の審査</a>
-<a href="../partner/">主婦・パート・無職の審査</a>
-<a href="../retry/">落ちた後の立て直し</a>
-<a href="../compare/">条件で整理したカード比較</a>
-<a href="../campaign/">キャンペーン条件の読み方</a>
-<a href="../faq/">困りごと・FAQ</a>
 <a href="../about/">このサイトについて</a>
 <a href="../privacy/">プライバシーポリシー</a>
-<a href="../search/">サイト内検索</a>
 <a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
 </nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 

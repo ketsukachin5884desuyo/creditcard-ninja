@@ -18,12 +18,6 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
-header.site-head nav.quick-bar{display:none}
-@media(max-width:639px){
-header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
-header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
-body{padding-bottom:56px}
-}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -97,6 +91,18 @@ footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 footer nav a{color:#EDEEF2;text-decoration:none}
 footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>困りごと・FAQ｜暗証番号・カードが使えないとき・落ちた理由｜審査の不安、ほんとのところ</title>
 <meta content="クレジットカードの困りごとのFAQ。暗証番号を忘れた、セキュリティコードはどこ、カードが使えない理由、審査に落ちた理由は教えてもらえるか、などをまとめます。" name="description"/>
@@ -121,7 +127,7 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
    "description": "クレジットカードの困りごとのFAQ。暗証番号を忘れた、セキュリティコードはどこ、カードが使えない理由、審査に落ちた理由は教えてもらえるか、などをまとめます。",
    "url": "https://cardshinsa.nomaki.jp/faq/",
    "datePublished": "2026-12-07",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-25",
    "isPartOf": {
     "@type": "WebSite",
     "name": "審査の不安、ほんとのところ",
@@ -257,19 +263,12 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="../search/">サイト内検索</a>
 <a href="../about/">このサイトについて</a>
 </nav>
-<nav aria-label="クイックナビ" class="quick-bar">
-<a href="../">トップ</a>
-<a href="../compare/">カード比較</a>
-<a href="../retry/">落ちた後</a>
-<a href="../faq/">FAQ</a>
-<a href="../search/">検索</a>
-</nav>
 </header>
 <main>
 <section class="active" data-desc="クレジットカードの困りごとのFAQ。暗証番号を忘れた、セキュリティコードはどこ、カードが使えない理由、審査に落ちた理由は教えてもらえるか、などをまとめます。" data-page="faq" data-title="困りごと・FAQ｜暗証番号・カードが使えないとき・落ちた理由｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ 困りごと・FAQ</nav>
 <h1>困りごと・FAQ</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月7日</p>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>暗証番号やカードが使えないときの手続きは、カード会社ごとに案内があります。</li><li>審査に落ちた理由は開示されず、自分の信用情報の確認が代わりになります。</li><li>心当たりが無い困りごとは、カード裏面の電話番号への問い合わせが確実です。</li></ul></div>
 <p class="lead">審査のこと以外で、カードを使い始めてから出てくる困りごとをまとめました。</p>
 <dl class="faq">
 <dt>暗証番号を忘れてしまいました</dt>
@@ -298,20 +297,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <footer>
 <div class="foot-name">審査の不安、ほんとのところ</div>
 <nav>
-<a href="../">トップ</a>
-<a href="../mechanism/">審査は何を見るか</a>
-<a href="../first/">初めての人の審査</a>
-<a href="../student/">学生の審査</a>
-<a href="../partner/">主婦・パート・無職の審査</a>
-<a href="../retry/">落ちた後の立て直し</a>
-<a href="../compare/">条件で整理したカード比較</a>
-<a href="../campaign/">キャンペーン条件の読み方</a>
-<a href="../faq/">困りごと・FAQ</a>
 <a href="../about/">このサイトについて</a>
 <a href="../privacy/">プライバシーポリシー</a>
-<a href="../search/">サイト内検索</a>
 <a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
 </nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 

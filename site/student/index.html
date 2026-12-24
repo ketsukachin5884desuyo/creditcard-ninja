@@ -18,12 +18,6 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
-header.site-head nav.quick-bar{display:none}
-@media(max-width:639px){
-header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
-header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
-body{padding-bottom:56px}
-}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -97,6 +91,18 @@ footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 footer nav a{color:#EDEEF2;text-decoration:none}
 footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>学生の審査｜収入なしで作れる理由・限度額・落ちたとき｜審査の不安、ほんとのところ</title>
 <meta content="学生がクレジットカードを作るときの審査の実態。収入がなくても作れる理由、限度額の目安の考え方、親の同意、アルバイト収入の書き方、落ちた場合の立て直しを整理します。" name="description"/>
@@ -121,7 +127,7 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
    "description": "学生がクレジットカードを作るときの審査の実態。収入がなくても作れる理由、限度額の目安の考え方、親の同意、アルバイト収入の書き方、落ちた場合の立て直しを整理します。",
    "url": "https://cardshinsa.nomaki.jp/student/",
    "datePublished": "2026-12-07",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-25",
    "isPartOf": {
     "@type": "WebSite",
     "name": "審査の不安、ほんとのところ",
@@ -188,42 +194,62 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="../search/">サイト内検索</a>
 <a href="../about/">このサイトについて</a>
 </nav>
-<nav aria-label="クイックナビ" class="quick-bar">
-<a href="../">トップ</a>
-<a href="../compare/">カード比較</a>
-<a href="../retry/">落ちた後</a>
-<a href="../faq/">FAQ</a>
-<a href="../search/">検索</a>
-</nav>
 </header>
 <main>
 <section class="active" data-desc="学生がクレジットカードを作るときの審査の実態。収入がなくても作れる理由、限度額の目安の考え方、親の同意、アルバイト収入の書き方、落ちた場合の立て直しを整理します。" data-page="student" data-title="学生の審査｜収入なしで作れる理由・限度額・落ちたとき｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ 学生の審査</nav>
 <h1>学生の審査</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月13日</p>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>学生向けカードは、収入が少ない・無いことを前提に設計されています。</li><li>限度額は低めの枠が目安で、卒業後に切り替え・増枠を考える順番です。</li><li>携帯電話の分割払いの延滞は、学生でも審査に影響します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">このページの要点</a></li><li><a href="#sec-2">収入がなくても作れる理由</a></li><li><a href="#sec-3">審査で見られる点</a></li><li><a href="#sec-4">限度額の考え方</a></li><li><a href="#sec-5">申し込みの流れ</a></li><li><a href="#sec-6">限度額の目安</a></li><li><a href="#sec-7">落ちてしまったら</a></li></ol></nav>
 <p class="lead">「収入がない学生が、なぜカードを作れるのか」。ここが腑に落ちないと、申し込むこと自体が不安になります。学生カードの審査は、一般カードとは前提が違う形で設計されています。</p>
-<h2>このページの要点</h2>
+<h2 id="sec-1">このページの要点</h2>
 <table class="fact-table">
 <tr><th>項目</th><th>要点</th></tr>
 <tr><td>前提</td><td>学生向けのカードは、本人の収入が少ない、または無いことを前提に設計されています。</td></tr><tr><td>限度額</td><td>利用限度額は低く設定されるのが普通です。卒業後に一般カードへの切り替えや増枠を考える順番になります。</td></tr><tr><td>同意と収入</td><td>未成年の申込には親権者の同意が必要です。アルバイト収入がある場合は年収欄に書けます。</td></tr><tr><td>気をつける点</td><td>携帯電話の端末代金の分割払いの延滞は審査に影響します。リボ払いの設定も申込時に確認します。</td></tr>
 </table>
-<h2>収入がなくても作れる理由</h2>
-<p>学生向けのカードは、最初から「本人の収入が少ない、または無い」ことを前提に作られています。その代わり、利用限度額は低く設定されるのが普通です。カード会社から見れば、限度額を抑えることで貸し倒れのリスクを小さくし、若い利用者との長い付き合いを先に確保する、という設計です。だから<span class="hl">「収入なし＝即不合格」ではありません</span>。</p>
-<h2>審査で見られる点</h2>
+<h2 id="sec-2">収入がなくても作れる理由</h2>
+<p>学生向けのカードは、最初から「本人の収入が少ない、または無い」ことを前提に作られています。その代わり、利用限度額は低く設定されるのが普通です。カード会社から見れば、限度額を抑えることで貸し倒れのリスクを小さくし、若い利用者との長い付き合いを先に確保する、という設計です。だから<span class="hl">収入が無いこと自体は、学生向けカードでは前提の範囲です</span>。</p>
+<h2 id="sec-3">審査で見られる点</h2>
 <ul class="key-list">
 <li><strong>学生であることの確認</strong> ― 在学していることが条件の中心です。</li>
 <li><strong>親権者の同意</strong> ― 未成年の申込には親権者の同意が必要です。カードによっては世帯の状況を確認する場合もあります。</li>
 <li><strong>アルバイト収入</strong> ― ある場合は年収欄に書けます。無い場合も、学生向けカードではそれ自体が致命的にはなりにくい設計です。</li>
 <li><strong>過去の信用情報</strong> ― 携帯電話の端末代金の分割払いを延滞していると、学生でも審査に影響します。</li>
 </ul>
-<h2>限度額の考え方</h2>
+<h2 id="sec-4">限度額の考え方</h2>
 <p>学生カードの限度額は、一般に低めの枠から始まります。足りないと感じるかもしれませんが、これは審査の結果というより商品の設計です。卒業後に一般カードへ切り替える、あるいは増枠を申し込む、という順番が普通の流れになります。</p>
 <div class="warn">
 <div class="box-title">学生のうちに気をつけること</div>
 <p>リボ払いは、仕組みを理解しないまま使うと支払いが長期化しやすい支払い方法です。「リボ専用」や「自動リボ」の設定になっているカードもあるので、申込時に支払い方法の欄を確認してください。また、学生のうちの延滞は、そのまま社会人になってからの信用情報に響きます。</p>
 </div>
-<h2>落ちてしまったら</h2>
+<h2 id="sec-5">申し込みの流れ</h2>
+<table class="fact-table">
+<tr><th>順番</th><th>やること</th><th>学生ならではの確認点</th></tr>
+<tr><td>1. 条件を見る</td><td>申込条件に学生が含まれているか、対象年齢を確認する</td><td>卒業予定の時期と、卒業後の切り替え案内もあわせて見る</td></tr>
+<tr><td>2. 申込フォーム</td><td>学校名・学年・卒業予定年月、住所、電話番号を入力する</td><td>実家と下宿先、どちらを住所にするかは案内に従う。アルバイト収入は実績ベースで書く</td></tr>
+<tr><td>3. 本人確認</td><td>本人確認書類を提出する。学生証の提出を求められる場合もある</td><td>未成年は親権者の同意手続きが加わる</td></tr>
+<tr><td>4. 審査・発行</td><td>信用情報の照会を経て、発行されれば郵送で届く</td><td>届け先の住所で受け取れるか確認しておく</td></tr>
+<tr><td>5. 使い始め</td><td>支払い方法の設定（リボの有無）と、引き落とし口座を確認する</td><td>携帯電話料金など、毎月の固定費から使い始めると支払いの実績が作りやすい</td></tr>
+</table>
+<h2 id="sec-6">限度額の目安</h2>
+<table class="fact-table">
+<tr><th>状況</th><th>限度額の考え方</th></tr>
+<tr><td>在学中（収入なし）</td><td>学生向け設計の低めの枠が目安です。日常の支払いと少額の買い物をまかなう範囲として考えます。</td></tr>
+<tr><td>アルバイト収入あり</td><td>収入の申告が材料になりますが、枠は在学中の設計の範囲で決まるのが普通です。</td></tr>
+<tr><td>卒業後</td><td>一般カードへの切り替えや増枠の申し込みで、収入に見合う枠へ見直す順番になります。</td></tr>
+</table>
+<p>具体的な枠の金額はカードごとに違うため、公式ページの案内で確認してください。枠が低めでも、支払いを続けた実績そのものが、次の審査で見られる材料になります。</p>
+<h2 id="sec-7">落ちてしまったら</h2>
 <p>学生が審査に落ちる場合、携帯電話の分割払いの延滞や、短期間の多重申込が理由になっていることがあります。すぐに別のカードへ申し込むのではなく、<a href="../retry/">落ちた後の立て直し</a>のページで間隔と確認の手順を見てください。</p>
+<ul class="key-list">
+<li>携帯電話の端末代金など、分割払いの支払い状況を確認する</li>
+<li>申込内容（住所・学校名・卒業予定年月）の誤記がなかったか振り返る</li>
+<li>次の申し込みは、申込情報が信用情報から消える時期（目安6か月）を区切りに考える</li>
+<li>その間、支払い手段が必要な場合はデビットカードでつなぐ方法がある</li>
+</ul>
+<div class="exit-box">
+<div class="box-title">次の一手：条件に合うカードを絞る</div>
+<p>自分の属性に合う候補は、比較表で申込条件の目安とあわせて確認できます。候補を1枚に絞ったら、申し込む前に公式ページで最新の条件を見てください。</p>
+</div>
 <a class="cta-btn" href="../compare/">条件で整理したカード比較を見る</a>
 <div class="rel-links">
 関連：<a href="../mechanism/">審査は何を見るか</a><a href="../retry/">落ちた後の立て直し</a><a href="../compare/">条件で整理したカード比較</a>
@@ -234,20 +260,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <footer>
 <div class="foot-name">審査の不安、ほんとのところ</div>
 <nav>
-<a href="../">トップ</a>
-<a href="../mechanism/">審査は何を見るか</a>
-<a href="../first/">初めての人の審査</a>
-<a href="../student/">学生の審査</a>
-<a href="../partner/">主婦・パート・無職の審査</a>
-<a href="../retry/">落ちた後の立て直し</a>
-<a href="../compare/">条件で整理したカード比較</a>
-<a href="../campaign/">キャンペーン条件の読み方</a>
-<a href="../faq/">困りごと・FAQ</a>
 <a href="../about/">このサイトについて</a>
 <a href="../privacy/">プライバシーポリシー</a>
-<a href="../search/">サイト内検索</a>
 <a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
 </nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 

@@ -18,12 +18,6 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
-header.site-head nav.quick-bar{display:none}
-@media(max-width:639px){
-header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
-header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
-body{padding-bottom:56px}
-}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -97,6 +91,18 @@ footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 footer nav a{color:#EDEEF2;text-decoration:none}
 footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>落ちた後の再申し込みと信用情報｜審査の不安、ほんとのところ</title>
 <meta content="クレジットカードの審査に落ちた後の立て直し。再申し込みまでの間隔の考え方、信用情報の開示請求の手順、短期間の連続申込を避ける理由を整理します。" name="description"/>
@@ -121,7 +127,7 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
    "description": "クレジットカードの審査に落ちた後の立て直し。再申し込みまでの間隔の考え方、信用情報の開示請求の手順、短期間の連続申込を避ける理由を整理します。",
    "url": "https://cardshinsa.nomaki.jp/retry/",
    "datePublished": "2026-12-07",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-25",
    "isPartOf": {
     "@type": "WebSite",
     "name": "審査の不安、ほんとのところ",
@@ -188,30 +194,23 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="../search/">サイト内検索</a>
 <a href="../about/">このサイトについて</a>
 </nav>
-<nav aria-label="クイックナビ" class="quick-bar">
-<a href="../">トップ</a>
-<a href="../compare/">カード比較</a>
-<a href="../retry/">落ちた後</a>
-<a href="../faq/">FAQ</a>
-<a href="../search/">検索</a>
-</nav>
 </header>
 <main>
 <section class="active" data-desc="クレジットカードの審査に落ちた後の立て直し。再申し込みまでの間隔の考え方、信用情報の開示請求の手順、短期間の連続申込を避ける理由を整理します。" data-page="retry" data-title="落ちた後の再申し込みと信用情報｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ 落ちた後の立て直し</nav>
 <h1>落ちた後の立て直し</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月13日</p>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>申込の記録は信用情報に残るため、連続申込は次の審査を不利にします。</li><li>再申し込みは、申込情報が消える6か月を区切りに考えます。</li><li>自分の信用情報は、CIC・JICC・KSCへの開示請求で確認できます。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">このページの要点</a></li><li><a href="#sec-2">まず知っておくこと：申込の記録は残る</a></li><li><a href="#sec-3">再申し込みまでの間隔</a></li><li><a href="#sec-4">自分の信用情報を確認する手順</a></li><li><a href="#sec-5">立て直しの順番</a></li></ol></nav>
 <p class="lead">審査に落ちると、理由が分からないまま不安だけが残ります。理由は教えてもらえませんが、やるべきことの順番は決まっています。焦って次々に申し込むことだけは避けてください。</p>
-<h2>このページの要点</h2>
+<h2 id="sec-1">このページの要点</h2>
 <table class="fact-table">
 <tr><th>項目</th><th>要点</th></tr>
 <tr><td>申込の記録</td><td>申込の事実は信用情報機関に「申込情報」として登録されます。CICでは照会日から6か月間登録される扱いです。</td></tr><tr><td>再申し込みの間隔</td><td>申込情報が信用情報から消える6か月を一区切りに考えるのが目安です。</td></tr><tr><td>自分の記録の確認</td><td>CIC、日本信用情報機構（JICC）、全国銀行個人信用情報センター（KSC）に開示を請求して、自分の登録情報を確認できます。</td></tr><tr><td>再申し込みの進め方</td><td>申込条件が自分の属性に合うカードを1枚に絞り、限度額の希望は控えめに、申込内容の誤記をなくします。</td></tr>
 </table>
-<h2>まず知っておくこと：申込の記録は残る</h2>
+<h2 id="sec-2">まず知っておくこと：申込の記録は残る</h2>
 <p>カードに申し込んだ事実は、信用情報機関に「申込情報」として登録されます。たとえばCICでは、申込情報は照会日から6か月間登録される扱いです。短期間に複数の会社へ申し込むと、その履歴が次の審査で見られ、「お金に困っているのではないか」という見方をされやすくなります。落ちた直後に別のカードへ申し込む行為が、かえって次の審査を不利にするのはこのためです。</p>
-<h2>再申し込みまでの間隔</h2>
+<h2 id="sec-3">再申し込みまでの間隔</h2>
 <p>目安として、申込情報が信用情報から消える<span class="u-line">6か月</span>を一区切りに考えるのが無難です。その間に、思い当たる原因（記入ミス、延滞、収入と希望限度額の釣り合い）を潰しておきます。急ぎで支払い手段が必要な場合は、審査の無いデビットカードや、家族カードでつなぐ方法もあります。</p>
-<h2>自分の信用情報を確認する手順</h2>
+<h2 id="sec-4">自分の信用情報を確認する手順</h2>
 <ul class="key-list">
 <li><strong>CIC</strong> ― インターネット開示に対応しています。本人確認のうえ、自分の登録情報を確認できます（開示には手数料がかかります）。</li>
 <li><strong>JICC（日本信用情報機構）</strong> ― インターネット・郵送での開示請求に対応しています。</li>
@@ -219,10 +218,10 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 </ul>
 <p>開示報告書では、契約中のカード・ローンの一覧と、支払いの履歴、延滞を表す記録の有無を確認できます。身に覚えのない契約や、終わったはずの延滞記録が残っていないかを見ることが目的です。記録に誤りがある場合は、各機関の案内に従って調査を依頼できます。</p>
 <div class="warn">
-<div class="box-title">「ブラックリスト」は存在しません</div>
-<p>よく言われる「ブラックリスト」という名簿は、実際には存在しません。延滞などの記録が信用情報に登録され、その登録がある間は新しい審査に通りにくくなる、というのが実態です。延滞の記録は、完済から一定期間（機関や記録の種類により異なります）が過ぎると登録されなくなります。だからこそ、延滞を解消して時間を置くことが、立て直しの基本になります。</p>
+<div class="box-title">「ブラックリスト」の実態は信用情報の記録です</div>
+<p>よく言われる「ブラックリスト」は、名簿の名前というより、延滞などの記録が信用情報に残る状態を指す言葉です。延滞などの記録が信用情報に登録され、その登録がある間は新しい審査に通りにくくなる、というのが実態です。延滞の記録は、完済から一定期間（機関や記録の種類により異なります）が過ぎると登録されなくなります。だからこそ、延滞を解消して時間を置くことが、立て直しの基本になります。</p>
 </div>
-<h2>立て直しの順番</h2>
+<h2 id="sec-5">立て直しの順番</h2>
 <ul class="key-list">
 <li>延滞している支払いがあれば、まず解消する</li>
 <li>信用情報を開示して、自分の記録の状態を確認する</li>
@@ -230,6 +229,10 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <li>再申し込みは、申込条件が自分の属性に合うカードを1枚に絞る</li>
 <li>限度額の希望は控えめにし、申込内容の誤記をなくす</li>
 </ul>
+<div class="exit-box">
+<div class="box-title">次の一手：条件に合うカードを絞る</div>
+<p>自分の属性に合う候補は、比較表で申込条件の目安とあわせて確認できます。候補を1枚に絞ったら、申し込む前に公式ページで最新の条件を見てください。</p>
+</div>
 <a class="cta-btn" href="../compare/">条件で整理したカード比較を見る</a>
 <div class="rel-links">
 関連：<a href="../mechanism/">審査は何を見るか</a><a href="../compare/">条件で整理したカード比較</a><a href="../faq/">困りごと・FAQ</a>
@@ -240,20 +243,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <footer>
 <div class="foot-name">審査の不安、ほんとのところ</div>
 <nav>
-<a href="../">トップ</a>
-<a href="../mechanism/">審査は何を見るか</a>
-<a href="../first/">初めての人の審査</a>
-<a href="../student/">学生の審査</a>
-<a href="../partner/">主婦・パート・無職の審査</a>
-<a href="../retry/">落ちた後の立て直し</a>
-<a href="../compare/">条件で整理したカード比較</a>
-<a href="../campaign/">キャンペーン条件の読み方</a>
-<a href="../faq/">困りごと・FAQ</a>
 <a href="../about/">このサイトについて</a>
 <a href="../privacy/">プライバシーポリシー</a>
-<a href="../search/">サイト内検索</a>
 <a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
 </nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 

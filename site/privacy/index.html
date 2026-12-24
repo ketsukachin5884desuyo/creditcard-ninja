@@ -18,12 +18,6 @@ header.site-head .site-name a{color:#fff;text-decoration:none}
 header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
 header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
-header.site-head nav.quick-bar{display:none}
-@media(max-width:639px){
-header.site-head nav.quick-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;background:var(--plum);border-top:1px solid rgba(201,203,212,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
-header.site-head nav.quick-bar a{color:#fff;font-size:12.5px;font-weight:700;border-bottom:none;padding:6px 8px}
-body{padding-bottom:56px}
-}
 main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 section[data-page]{display:none}
 section[data-page].active{display:block}
@@ -97,6 +91,18 @@ footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 footer nav a{color:#EDEEF2;text-decoration:none}
 footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>プライバシーポリシー｜審査の不安、ほんとのところ</title>
 <meta content="「審査の不安、ほんとのところ」のプライバシーポリシー。個人情報の取り扱い、アクセス解析、広告配信、Cookieの利用、免責事項を定めます。" name="description"/>
@@ -121,7 +127,7 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
    "description": "「審査の不安、ほんとのところ」のプライバシーポリシー。個人情報の取り扱い、アクセス解析、広告配信、Cookieの利用、免責事項を定めます。",
    "url": "https://cardshinsa.nomaki.jp/privacy/",
    "datePublished": "2026-12-07",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-25",
    "isPartOf": {
     "@type": "WebSite",
     "name": "審査の不安、ほんとのところ",
@@ -188,28 +194,21 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="../search/">サイト内検索</a>
 <a href="../about/">このサイトについて</a>
 </nav>
-<nav aria-label="クイックナビ" class="quick-bar">
-<a href="../">トップ</a>
-<a href="../compare/">カード比較</a>
-<a href="../retry/">落ちた後</a>
-<a href="../faq/">FAQ</a>
-<a href="../search/">検索</a>
-</nav>
 </header>
 <main>
 <section class="active" data-desc="「審査の不安、ほんとのところ」のプライバシーポリシー。個人情報の取り扱い、アクセス解析、広告配信、Cookieの利用、免責事項を定めます。" data-page="privacy" data-title="プライバシーポリシー｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ プライバシーポリシー</nav>
 <h1>プライバシーポリシー</h1>
-<p class="date-line">制定日：2026年12月7日／更新日：2026年12月7日</p>
-<h2>個人情報の取り扱い</h2>
+<p class="date-line">制定日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>お問い合わせでいただいた情報は、返信の目的で使います。</li><li>このサイトでカードの申し込みを受け付けることはありません。</li><li>申し込みは、各カード会社の公式ページで行われます。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">個人情報の取り扱い</a></li><li><a href="#sec-2">アクセス解析について</a></li><li><a href="#sec-3">広告について</a></li><li><a href="#sec-4">免責事項</a></li><li><a href="#sec-5">ポリシーの変更</a></li></ol></nav>
+<h2 id="sec-1">個人情報の取り扱い</h2>
 <p>このサイトでは、お問い合わせの際にメールアドレスなどの情報をいただく場合があります。いただいた情報は、返信の目的以外には使用しません。また、このサイト自体がクレジットカードの申し込みを受け付けることはなく、カード番号などの情報を入力いただくこともありません。申し込みは各カード会社の公式ページで行われます。</p>
-<h2>アクセス解析について</h2>
+<h2 id="sec-2">アクセス解析について</h2>
 <p>このサイトでは、利用状況を把握するためにアクセス解析ツールを使用する場合があります。解析ツールはCookieを用いて情報を収集しますが、個人を特定する情報は含まれません。ブラウザの設定でCookieを無効にすることもできます。</p>
-<h2>広告について</h2>
+<h2 id="sec-3">広告について</h2>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。広告のリンク先で申し込みや購入が行われた場合、運営者に紹介料が支払われることがあります。広告配信事業者は、利用者の興味に応じた広告を表示するためにCookieを使用することがあります。</p>
-<h2>免責事項</h2>
+<h2 id="sec-4">免責事項</h2>
 <p>掲載内容は公開時点の確認に基づくもので、正確を期していますが、審査の結果やカードの条件を保証するものではありません。審査基準は各カード会社が定めるものであり、最終的な判断は各社に委ねられます。申し込みの際は、各カード会社の公式ページで最新の条件を確認してください。このサイトの情報を利用したことによる損害について、運営者は責任を負いかねます。</p>
-<h2>ポリシーの変更</h2>
+<h2 id="sec-5">ポリシーの変更</h2>
 <p>このポリシーは、必要に応じて内容を変更することがあります。変更した場合は、このページでお知らせします。</p>
 <div class="rel-links">
 関連：<a href="../about/">このサイトについて</a><a href="../">トップ</a>
@@ -219,20 +218,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <footer>
 <div class="foot-name">審査の不安、ほんとのところ</div>
 <nav>
-<a href="../">トップ</a>
-<a href="../mechanism/">審査は何を見るか</a>
-<a href="../first/">初めての人の審査</a>
-<a href="../student/">学生の審査</a>
-<a href="../partner/">主婦・パート・無職の審査</a>
-<a href="../retry/">落ちた後の立て直し</a>
-<a href="../compare/">条件で整理したカード比較</a>
-<a href="../campaign/">キャンペーン条件の読み方</a>
-<a href="../faq/">困りごと・FAQ</a>
 <a href="../about/">このサイトについて</a>
 <a href="../privacy/">プライバシーポリシー</a>
-<a href="../search/">サイト内検索</a>
 <a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
 </nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 
