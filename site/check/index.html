@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --plum:#5E2129; --plum2:#7E2A35; --silver:#C9CBD4; --silver-bg:#F2F2F5;
+  --line:#D5D6DE; --ink:#26262E; --muted:#63636F; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--silver-bg);color:var(--ink);line-height:1.85;font-size:17px}
+a{color:var(--plum2)}
+header.site-head{background:var(--plum);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:25px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--silver);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#EDEEF2;text-decoration:none;border-bottom:1px solid rgba(201,203,212,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+.crumbs{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.crumbs a{color:var(--plum2)}
+.date-line{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(28px,6.4vw,35px);font-weight:900;line-height:1.45;color:var(--plum);margin:6px 0 12px}
+h2{font-size:23px;font-weight:900;color:var(--plum);border-left:5px solid var(--silver);padding-left:10px;margin:30px 0 12px;line-height:1.5}
+h3{font-size:19px;font-weight:800;color:var(--plum2);margin:22px 0 8px}
+p{margin:8px 0}
+.lead{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.point-box ul{margin:4px 0;padding:0;list-style:none}
+.point-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--silver);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--plum2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;font-size:18px;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--plum);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;font-size:19px;color:var(--silver);margin-bottom:4px}
+.summary-box ul.check-list{margin:6px 0;padding:0;list-style:none}
+.summary-box ul.check-list li{position:relative;padding-left:31px;margin:6px 0}
+.summary-box ul.check-list li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23C9CBD4'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%235E2129' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:15.5px}
+table.fact-table th{background:var(--plum);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--plum)}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--plum2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:19px}
+.scene-card p{font-size:15.5px;margin:4px 0}
+.scene-card a{display:block;text-align:center;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:12px 10px;border-radius:8px;margin-top:10px}
+.scene-card a::before{content:"▶ ";color:var(--plum2);font-size:.82em}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.mini-card .mini-icon{display:flex;justify-content:center;margin:0 auto 8px;color:var(--plum2)}
+.mini-card .mini-icon svg{width:44px;height:44px;display:block}
+.mini-card .mini-title{font-weight:800;font-size:18px;color:var(--plum);margin:2px 0 6px}
+.mini-card p{font-size:14.5px;margin:4px 0;text-align:left}
+.mini-card a{display:block;text-align:center;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:12px 10px;border-radius:8px;margin-top:10px}
+.cta-btn{display:block;text-align:center;background:var(--plum);color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;margin:18px 0}
+.mini-card a::before{content:"▶ ";color:var(--plum2);font-size:.82em}
+.hl{background:linear-gradient(transparent 58%, #F6DEDE 58%);padding:0 2px;font-weight:700}
+.u-line{text-decoration:underline;text-decoration-color:#B4656F;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0;list-style:none}
+.key-list li{margin:6px 0;position:relative;padding-left:31px}
+.key-list li::before,.point-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%237E2A35'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+dl.faq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:14px 0}
+dl.faq dt{font-weight:700;color:var(--plum);margin:14px 0 4px}
+dl.faq dd{margin:0 0 14px}
+.search-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.search-box input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--silver);border-radius:8px}
+.page-list{list-style:none;margin:14px 0;padding:0}
+.page-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.page-list .pl-title{font-weight:700}
+.page-list .pl-desc{font-size:13.5px;color:var(--muted)}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--plum);color:#EDEEF2;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#EDEEF2;text-decoration:none}
+footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
+.conclusion-box{background:var(--card);border:2px solid var(--plum);border-radius:10px;padding:12px 16px;margin:14px 0}
+.conclusion-box .box-title{font-weight:900;font-size:18px;color:var(--plum);margin-bottom:4px}
+.conclusion-box ul{margin:4px 0;padding:0;list-style:none}
+.conclusion-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.conclusion-box ul li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235E2129'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23C9CBD4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.toc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+.toc-box .box-title{font-weight:700;font-size:15px;color:var(--plum);margin-bottom:2px}
+.toc-box ol{margin:4px 0;padding-left:22px}
+.toc-box li{margin:2px 0;font-size:15px}
+.exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
+.exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.diag-banner{background:var(--plum);color:#fff;border-radius:12px;padding:18px;margin:16px 0;text-align:center}
+.diag-banner .diag-catch{font-size:21px;font-weight:900;line-height:1.5}
+.diag-banner p{color:#EDEEF2;font-size:14.5px}
+.diag-banner a{display:block;background:#fff;color:var(--plum);font-weight:900;font-size:18px;text-decoration:none;padding:14px;border-radius:8px;margin-top:10px}
+.diag{background:var(--card);border:2px solid var(--plum);border-radius:12px;padding:16px;margin:16px 0}
+.diag .diag-step{font-size:13px;font-weight:700;color:var(--plum2)}
+.diag .diag-q{font-size:20px;font-weight:900;color:var(--plum);margin:6px 0 12px;line-height:1.5}
+.diag .diag-opts{display:grid;gap:10px}
+.diag .diag-opts button{font:inherit;font-size:17px;font-weight:700;text-align:left;background:var(--silver-bg);border:2px solid var(--silver);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.diag .diag-opts button:active{background:#F5E9E9;border-color:var(--plum2)}
+.diag-result{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:14px 16px;margin-top:14px}
+.diag-result .box-title{font-weight:900;font-size:19px;color:var(--plum)}
+.diag-result a.cta-btn{margin:12px 0 4px}
+.proposal-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--plum2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
+.proposal-card p{margin:4px 0;font-size:15.5px}
+.exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+</style>
+<title>切り分け診断｜属性と目的で進み方を提案｜審査の不安、ほんとのところ</title>
+<meta content="タップで答える6つの質問で、今の状況（初めて・学生・主婦・パート・落ちた後）と目的を切り分け、属性と目的に合った読み順と候補の探し方を提案します。" name="description"/>
+<link href="https://cardshinsa.nomaki.jp/check/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="切り分け診断｜属性と目的で進み方を提案｜審査の不安、ほんとのところ" property="og:title"/>
+<meta content="タップで答える6つの質問で、今の状況（初めて・学生・主婦・パート・落ちた後）と目的を切り分け、属性と目的に合った読み順と候補の探し方を提案します。" property="og:description"/>
+<meta content="https://cardshinsa.nomaki.jp/check/" property="og:url"/>
+<meta content="審査の不安、ほんとのところ" property="og:site_name"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "審査の不安、ほんとのところ",
+   "url": "https://cardshinsa.nomaki.jp/"
+  },
+  {
+   "@type": "WebPage",
+   "name": "切り分け診断｜属性と目的で進み方を提案｜審査の不安、ほんとのところ",
+   "description": "タップで答える6つの質問で、今の状況（初めて・学生・主婦・パート・落ちた後）と目的を切り分け、属性と目的に合った読み順と候補の探し方を提案します。",
+   "url": "https://cardshinsa.nomaki.jp/check/",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-25",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "審査の不安、ほんとのところ",
+    "url": "https://cardshinsa.nomaki.jp/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://cardshinsa.nomaki.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "切り分け診断：あなたに合う進み方はどれか",
+     "item": "https://cardshinsa.nomaki.jp/check/"
+    }
+   ]
+  }
+ ]
+}
+</script><style>
+.mnav-bar,.mnav-panel,.mnav-overlay,.mnav-top{display:none}
+@media(max-width:640px){
+.mnav-bar{display:flex;position:sticky;top:0;z-index:60;background:#5E2129;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;background:none;border:none;border-right:1px solid rgba(255,255,255,.25);color:#fff;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mnav-btn:last-child{border-right:none}
+.mnav-btn svg{width:23px;height:23px;display:block}
+.mnav-btn span{font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.mnav-overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+body.mnav-open .mnav-overlay{opacity:1;pointer-events:auto}
+.mnav-panel{display:block;position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(85vw,330px);background:#fff;z-index:90;overflow-y:auto;padding-bottom:26px;visibility:hidden;transform:translateX(-105%);transition:transform .3s ease,visibility .3s;box-shadow:4px 0 18px rgba(0,0,0,.25)}
+body.mnav-open .mnav-panel{transform:none;visibility:visible}
+.mnav-panel-head{position:sticky;top:0;background:#5E2129;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:16.5px;font-weight:700;z-index:1}
+.mnav-close{background:none;border:none;color:inherit;cursor:pointer;padding:4px}
+.mnav-close svg{width:22px;height:22px;display:block}
+.mnav-group{padding:16px 18px 4px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#8a8a8a}
+.mnav-list{list-style:none;margin:0;padding:4px 0}
+.mnav-list a{display:block;padding:13px 18px;font-size:16px;font-weight:600;color:#222;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#5E2129;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mnav-top.show{opacity:1;pointer-events:auto}
+.mnav-top svg{width:20px;height:20px}
+.mnav-top span{font-size:10px;font-weight:700;line-height:1}
+header.site-head nav,header.site-head .site-sub{display:none!important}body{padding-bottom:0!important}table.fact-table{display:block;overflow-x:auto;font-size:14px}
+}
+</style></head>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../check/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>切り分け診断</span></a></nav>
+<header class="site-head">
+<div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
+<div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
+<nav>
+<a href="../check/">切り分け診断</a>
+<a href="../mechanism/">審査の仕組み</a>
+<a href="../first/">初めての人の審査</a>
+<a href="../student/">学生の審査</a>
+<a href="../partner/">主婦・パート・無職の審査</a>
+<a href="../retry/">落ちた後の立て直し</a>
+<a href="../compare/">条件で整理したカード比較</a>
+<a href="../campaign/">キャンペーンの読み方</a>
+<a href="../faq/">困りごと・FAQ</a>
+<a href="../search/">サイト内検索</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="タップで答える6つの質問で、今の状況（初めて・学生・主婦・パート・落ちた後）と目的を切り分け、属性と目的に合った読み順と候補の探し方を提案します。" data-page="check" data-title="切り分け診断｜属性と目的で進み方を提案｜審査の不安、ほんとのところ">
+<nav class="crumbs"><a href="../">トップ</a> ＞ 切り分け診断</nav>
+<h1>切り分け診断：あなたに合う進み方はどれか</h1>
+<p class="date-line">公開日：2026年12月25日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>今の状況と目的で、次に読むページと候補の探し方が変わります。</li><li>多重申込や支払いの遅れがある場合は、立て直しから始める提案になります。</li><li>回答はこのページの中だけで処理され、どこにも送信されません。</li></ul></div>
+<p class="lead">質問は6つ、タップだけで進みます。聞くのは好みではなく、今の状況と条件です。答えの組み合わせで、次に読むページと候補の探し方を提案します。条件によっては「今は申し込まず、立て直しから」という結果も正直に出します。</p>
+<div class="diag" id="diag">
+<div class="diag-step" id="diag-step">質問 1 / 6</div>
+<div class="diag-q" id="diag-q">今の状況にいちばん近いものはどれですか</div>
+<div class="diag-opts" id="diag-opts"><p>選択肢を読み込んでいます。</p></div>
+<div class="diag-result" hidden="" id="diag-result">
+<div class="box-title" id="diag-result-title">結果</div>
+<p id="diag-result-reason">理由がここに表示されます。</p>
+<p id="diag-result-next">次の進み方がここに表示されます。</p>
+<a class="cta-btn" href="../compare/" id="diag-result-link">次に読むページへ</a>
+<p class="checked-note">候補を絞ったら、申し込む前に公式ページで最新の条件を確認してください。<!-- exit:diag --><span class="exit-slot" data-exit="diag">公式ページで条件を確認</span></p>
+</div>
+</div>
+<p>回答はこのページの中だけで処理され、どこにも送信されません。</p>
+<noscript>
+<p>診断はJavaScriptで動きます。お使いの環境で動かない場合は、次の入口から直接ご覧ください。</p>
+<ul class="key-list">
+<li><a href="../first/">初めての人の審査</a></li>
+<li><a href="../student/">学生の審査</a></li>
+<li><a href="../partner/">主婦・パート・無職の審査</a></li>
+<li><a href="../retry/">落ちた後の立て直し</a></li>
+<li><a href="../compare/">条件で整理したカード比較</a></li>
+</ul>
+</noscript>
+<h2>切り分けの考え方</h2>
+<ul class="key-list">
+<li><strong>状況で分けます</strong> ― 初めて・学生・主婦・パート・落ちた後では、見られる情報の重みと備え方が違います。</li>
+<li><strong>目的で提案を変えます</strong> ― 確実に1枚作りたい人と、条件で比べたい人では、次に読む順番が変わります。</li>
+<li><strong>申込履歴と支払い状況を見ます</strong> ― 短期間の多重申込や支払いの遅れがある場合は、申し込む前に立て直しを提案します。</li>
+</ul>
+<div class="rel-links">
+関連：<a href="../mechanism/">審査は何を見るか</a><a href="../compare/">条件で整理したカード比較</a><a href="../faq/">困りごと・FAQ</a>
+</div>
+<p class="checked-note">この診断は、今の状況と条件から進み方を切り分ける目安です。審査の結果は各カード会社の判断によります。カードの条件は公式ページで最新の内容を確認してください。</p>
+<script>
+(function(){
+var QUESTIONS=[
+ {q:"今の状況にいちばん近いものはどれですか",opts:[["初めてカードを作る","first"],["学生","student"],["主婦・パート・アルバイト・無職","partner"],["過去に審査に落ちたことがある","retry"],["すでに持っていて、2枚目や見直しを考えている","second"]]},
+ {q:"いちばんの不安・目的はどれですか",opts:[["審査に通るかどうか","pass"],["限度額や使い勝手","limit"],["年会費や条件で選びたい","cond"],["キャンペーンの特典","camp"],["落ちた理由や、次に申し込む時期","again"]]},
+ {q:"収入の形に近いものはどれですか",opts:[["給与収入がある","salary"],["アルバイト・パート収入がある","part"],["配偶者など世帯の収入が中心","house"],["年金など定期的な収入がある","pension"],["今は収入がない","none"]]},
+ {q:"この6か月の間に、カードへ申し込みましたか",opts:[["申し込んでいない","no"],["1回申し込んだ","once"],["複数回申し込んだ","many"]]},
+ {q:"支払いの遅れに心当たりはありますか（携帯電話の分割払いを含みます）",opts:[["心当たりはない","clean"],["少し心当たりがある","some"],["遅れている支払いがある","late"]]},
+ {q:"カードが欲しい時期はどれくらいですか",opts:[["できるだけ早く欲しい","soon"],["じっくり比べて選びたい","slow"]]}
+];
+var ATTR={
+ first:{title:"初めての1枚を、確実に作る進み方",page:"初めての人の審査",href:"../first/",reason:"初めての審査でつまずく原因の多くは、申込手続き側にあります。流れと記入の注意点を先に押さえるのが近道です。"},
+ student:{title:"学生向けの設計を活かす進み方",page:"学生の審査",href:"../student/",reason:"学生向けカードは収入が少ない・無いことを前提に設計されています。限度額の考え方と、卒業後の切り替えまで見て選ぶのが合います。"},
+ partner:{title:"世帯収入と申込条件から探す進み方",page:"主婦・パート・無職の審査",href:"../partner/",reason:"世帯年収を申告できるカードでは、配偶者の収入も材料になります。まず申込条件に自分の属性が含まれているかを確認します。"},
+ retry:{title:"立て直してから、1枚に絞る進み方",page:"落ちた後の立て直し",href:"../retry/",reason:"申込の記録は信用情報に残ります。間隔と自分の記録を確認してから、条件に合う1枚へ絞るのが合います。"},
+ second:{title:"条件で比べて、見直す進み方",page:"条件で整理したカード比較",href:"../compare/",reason:"すでに実績がある場合は、申込条件と今の使い方に合うかどうかで比べるのが合います。持ち続けているカードの枠もあわせて見直します。"}
+};
+var answers=[],step=0;
+var stepEl=document.getElementById('diag-step'),qEl=document.getElementById('diag-q'),optsEl=document.getElementById('diag-opts');
+var resEl=document.getElementById('diag-result');
+function render(){
+ if(step>=QUESTIONS.length){showResult();return;}
+ stepEl.textContent="質問 "+(step+1)+" / "+QUESTIONS.length;
+ qEl.textContent=QUESTIONS[step].q;
+ optsEl.innerHTML="";
+ QUESTIONS[step].opts.forEach(function(o){
+  var b=document.createElement('button');b.type='button';b.textContent=o[0];
+  b.addEventListener('click',function(){answers.push(o[1]);step++;render();});
+  optsEl.appendChild(b);
+ });
+}
+function showResult(){
+ stepEl.textContent="診断結果";qEl.textContent="あなたへの提案";
+ optsEl.innerHTML="";
+ var a=ATTR[answers[0]]||ATTR.first;
+ var title=a.title,reason=a.reason,page=a.page,href=a.href;
+ var caution="";
+ if(answers[4]==="late"||answers[3]==="many"){
+  title="今は申し込まず、立て直しから始める進み方";
+  reason="支払いの遅れや短期間の多重申込がある間は、新しい申し込みが次の審査を不利にしやすくなります。まず記録を確認し、間隔を空けることが、結果として早い道になります。";
+  page="落ちた後の立て直し";href="../retry/";
+  caution="急ぎで支払い手段が必要な場合は、デビットカードや家族カードでつなぐ方法もあります。今のあなたには少し遠回りに見えても、この先の選択肢を広げる進み方です。";
+ }else if(answers[1]==="camp"){
+  caution="キャンペーンの「最大」は、条件を全部満たしたときの上限として読みます。候補を絞る前に、条件の読み方もあわせて確認してください。";
+ }else if(answers[1]==="cond"){
+  caution="条件で比べる場合は、比較表で申込条件の目安を見てから、公式ページで年会費などの最新条件を確認する順番が合います。";
+ }else if(answers[5]==="soon"){
+  caution="急ぐ場合ほど、候補は1枚に絞り、申込内容の誤記をなくすことが大切です。店舗で受け取る形の発行に対応するカードもあります。";
+ }
+ document.getElementById('diag-result-title').textContent=title;
+ document.getElementById('diag-result-reason').textContent=reason;
+ document.getElementById('diag-result-next').textContent=(caution?caution+" ":"")+"次に読むのは「"+page+"」です。";
+ var link=document.getElementById('diag-result-link');
+ link.textContent=page+"へ";link.setAttribute('href',href);
+ resEl.hidden=false;
+ var again=document.createElement('button');again.type='button';again.textContent="最初からやり直す";
+ again.addEventListener('click',function(){answers=[];step=0;resEl.hidden=true;render();});
+ optsEl.appendChild(again);
+}
+render();
+})();
+</script>
+</section>
+</main>
+<footer>
+<div class="foot-name">審査の不安、ほんとのところ</div>
+<nav>
+<a href="../about/">このサイトについて</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="https://forms.gle/uy1zvdZRxtyffV8u6" rel="noopener" target="_blank">お問い合わせ</a>
+</nav>
+<p>運営者：審査の不安、ほんとのところ運営チーム</p>
+<p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
+</footer>
+
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">切り分け</div><ul class="mnav-list"><li><a href="../check/">切り分け診断</a></li></ul><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="../first/">初めての人</a></li><li><a href="../student/">学生</a></li><li><a href="../partner/">主婦・パート・無職</a></li><li><a href="../retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="../mechanism/">審査の仕組み</a></li><li><a href="../compare/">条件別カード比較</a></li><li><a href="../campaign/">キャンペーンの読み方</a></li><li><a href="../faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../search/">サイト内検索</a></li><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+(function(){
+var b=document.body;
+function close(){b.classList.remove('mnav-open');}
+document.querySelectorAll('[data-mnav-open]').forEach(function(el){el.addEventListener('click',function(){b.classList.add('mnav-open');});});
+document.querySelectorAll('[data-mnav-close]').forEach(function(el){el.addEventListener('click',close);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var topBtn=document.querySelector('.mnav-top');
+if(topBtn){window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>420);},{passive:true});
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+})();
+</script></body>
+</html>

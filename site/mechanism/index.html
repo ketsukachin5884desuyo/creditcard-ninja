@@ -102,6 +102,22 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
 .toc-box li{margin:2px 0;font-size:15px}
 .exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
 .exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.diag-banner{background:var(--plum);color:#fff;border-radius:12px;padding:18px;margin:16px 0;text-align:center}
+.diag-banner .diag-catch{font-size:21px;font-weight:900;line-height:1.5}
+.diag-banner p{color:#EDEEF2;font-size:14.5px}
+.diag-banner a{display:block;background:#fff;color:var(--plum);font-weight:900;font-size:18px;text-decoration:none;padding:14px;border-radius:8px;margin-top:10px}
+.diag{background:var(--card);border:2px solid var(--plum);border-radius:12px;padding:16px;margin:16px 0}
+.diag .diag-step{font-size:13px;font-weight:700;color:var(--plum2)}
+.diag .diag-q{font-size:20px;font-weight:900;color:var(--plum);margin:6px 0 12px;line-height:1.5}
+.diag .diag-opts{display:grid;gap:10px}
+.diag .diag-opts button{font:inherit;font-size:17px;font-weight:700;text-align:left;background:var(--silver-bg);border:2px solid var(--silver);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.diag .diag-opts button:active{background:#F5E9E9;border-color:var(--plum2)}
+.diag-result{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:14px 16px;margin-top:14px}
+.diag-result .box-title{font-weight:900;font-size:19px;color:var(--plum)}
+.diag-result a.cta-btn{margin:12px 0 4px}
+.proposal-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--plum2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
+.proposal-card p{margin:4px 0;font-size:15.5px}
 .exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>審査は何を見るか｜見られる情報3つ・信用情報機関・落ちる理由｜審査の不安、ほんとのところ</title>
@@ -178,11 +194,12 @@ body.mnav-open .mnav-panel{transform:none;visibility:visible}
 header.site-head nav,header.site-head .site-sub{display:none!important}body{padding-bottom:0!important}table.fact-table{display:block;overflow-x:auto;font-size:14px}
 }
 </style></head>
-<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../compare/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>カード比較</span></a></nav>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../check/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>切り分け診断</span></a></nav>
 <header class="site-head">
 <div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
 <div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
 <nav>
+<a href="../check/">切り分け診断</a>
 <a href="../mechanism/">審査の仕組み</a>
 <a href="../first/">初めての人の審査</a>
 <a href="../student/">学生の審査</a>
@@ -199,9 +216,19 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <section class="active" data-desc="クレジットカードの審査で見られる3つの情報（属性情報・信用情報・申込履歴）と、落ちる理由の整理、信用情報機関の役割を、断定を避けて正確に説明します。" data-page="mechanism" data-title="審査は何を見るか｜見られる情報3つ・信用情報機関・落ちる理由｜審査の不安、ほんとのところ">
 <nav class="crumbs"><a href="../">トップ</a> ＞ 審査は何を見るか</nav>
 <h1>審査は何を見るか</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>見られる情報は、属性情報・信用情報・申込履歴の3つです。</li><li>信用情報はCIC・JICC・KSCの3機関に記録され、本人は開示請求で確認できます。</li><li>自分で動かせるのは、申込内容の正確さと、申込の間隔です。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">見られる情報は大きく3つ</a></li><li><a href="#sec-2">信用情報機関とは</a></li><li><a href="#sec-3">落ちる理由として整理できるもの</a></li></ol></nav>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>見られる情報は、属性情報・信用情報・申込履歴の3つです。</li><li>信用情報はCIC・JICC・KSCの3機関に記録され、本人は開示請求で確認できます。</li><li>自分で動かせるのは、申込内容の正確さと、申込の間隔です。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">検証の物差し（5つの軸）</a></li><li><a href="#sec-2">見られる情報は大きく3つ</a></li><li><a href="#sec-3">信用情報機関とは</a></li><li><a href="#sec-4">落ちる理由として整理できるもの</a></li></ol></nav>
 <p class="lead">審査の基準そのものは各カード会社の内部情報です。一方で、審査で参照される情報の種類は知られています。このページでは「何を見られるか」を3つの情報に分けて整理します。ここが分かると、属性別のページの内容が理解しやすくなります。</p>
-<h2 id="sec-1">見られる情報は大きく3つ</h2>
+<h2 id="sec-1">検証の物差し（5つの軸）</h2>
+<table class="fact-table">
+<tr><th>軸</th><th>見ること</th></tr>
+<tr><td>軸1：属性情報</td><td>年齢・職業・年収など、申込書に書く内容と申込条件との一致</td></tr>
+<tr><td>軸2：信用情報</td><td>他のカードやローンの契約状況、支払いの履歴、延滞の有無</td></tr>
+<tr><td>軸3：申込履歴</td><td>いつ、どの会社に申し込んだか。短期間の多重申込は不利に見られやすくなります</td></tr>
+<tr><td>軸4：限度額との釣り合い</td><td>収入に対して希望する枠が大きすぎないか</td></tr>
+<tr><td>軸5：公式条件の確認日</td><td>年会費・キャンペーンなど変わりやすい条件は、公式ページで最新を確認したか</td></tr>
+</table>
+<p>属性別のページも、この5つの軸で統一して書いています。自分の状況がどの軸で引っかかりやすいかが分かると、備え方が決まります。</p>
+<h2 id="sec-2">見られる情報は大きく3つ</h2>
 <table class="fact-table">
 <tr><th>情報の種類</th><th>中身</th><th>どこから来るか</th></tr>
 <tr><td>属性情報</td><td>年齢、職業、勤務先、勤続年数、年収、居住形態、家族構成など</td><td>申込書（申込フォーム）に自分で書いた内容</td></tr>
@@ -209,11 +236,11 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <tr><td>申込履歴</td><td>いつ、どの会社に申し込んだかという記録</td><td>信用情報機関に登録された記録</td></tr>
 </table>
 <p>審査は、この3つを組み合わせて「貸したお金をきちんと返してもらえそうか」を判断する手続きです。多くの会社では機械的なスコアリング（項目ごとの点数付け）が使われているとされますが、配点の内訳は公表されていません。結果は条件の組み合わせで決まるため、申し込む前に分かるのは「見られる情報」と「備え方」までです。</p>
-<h2 id="sec-2">信用情報機関とは</h2>
+<h2 id="sec-3">信用情報機関とは</h2>
 <h3>3つの信用情報機関（CIC・JICC・KSC）</h3>
 <p>日本には、CIC、JICC（日本信用情報機構）、全国銀行個人信用情報センターの3つの信用情報機関があります。カード会社は申し込みを受けると、加盟する機関に申込者の信用情報を照会します。過去に支払いの延滞があった、短期間に何社も申し込んだ、といった事実は、ここを通じて他の会社からも見える状態になっています。</p>
 <p>自分の信用情報は、本人であれば各機関に開示を請求して確認できます。具体的な手順は<a href="../retry/">落ちた後の立て直し</a>のページにまとめました。</p>
-<h2 id="sec-3">落ちる理由として整理できるもの</h2>
+<h2 id="sec-4">落ちる理由として整理できるもの</h2>
 <p>審査に落ちても、理由は教えてもらえません。ただ、一般的に理由になりやすいものは整理できます。</p>
 <ul class="key-list">
 <li><strong>申込内容の不備・誤記</strong> ― 住所や勤務先の書き間違い、現住所と本人確認書類の住所の不一致など。意外に多い落とし穴です。</li>
@@ -243,7 +270,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 
-<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="../first/">初めての人</a></li><li><a href="../student/">学生</a></li><li><a href="../partner/">主婦・パート・無職</a></li><li><a href="../retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="../mechanism/">審査の仕組み</a></li><li><a href="../compare/">条件別カード比較</a></li><li><a href="../campaign/">キャンペーンの読み方</a></li><li><a href="../faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../search/">サイト内検索</a></li><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">切り分け</div><ul class="mnav-list"><li><a href="../check/">切り分け診断</a></li></ul><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="../first/">初めての人</a></li><li><a href="../student/">学生</a></li><li><a href="../partner/">主婦・パート・無職</a></li><li><a href="../retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="../mechanism/">審査の仕組み</a></li><li><a href="../compare/">条件別カード比較</a></li><li><a href="../campaign/">キャンペーンの読み方</a></li><li><a href="../faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../search/">サイト内検索</a></li><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
 (function(){
 var b=document.body;
 function close(){b.classList.remove('mnav-open');}

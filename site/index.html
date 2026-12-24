@@ -102,6 +102,22 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
 .toc-box li{margin:2px 0;font-size:15px}
 .exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
 .exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.diag-banner{background:var(--plum);color:#fff;border-radius:12px;padding:18px;margin:16px 0;text-align:center}
+.diag-banner .diag-catch{font-size:21px;font-weight:900;line-height:1.5}
+.diag-banner p{color:#EDEEF2;font-size:14.5px}
+.diag-banner a{display:block;background:#fff;color:var(--plum);font-weight:900;font-size:18px;text-decoration:none;padding:14px;border-radius:8px;margin-top:10px}
+.diag{background:var(--card);border:2px solid var(--plum);border-radius:12px;padding:16px;margin:16px 0}
+.diag .diag-step{font-size:13px;font-weight:700;color:var(--plum2)}
+.diag .diag-q{font-size:20px;font-weight:900;color:var(--plum);margin:6px 0 12px;line-height:1.5}
+.diag .diag-opts{display:grid;gap:10px}
+.diag .diag-opts button{font:inherit;font-size:17px;font-weight:700;text-align:left;background:var(--silver-bg);border:2px solid var(--silver);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.diag .diag-opts button:active{background:#F5E9E9;border-color:var(--plum2)}
+.diag-result{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:14px 16px;margin-top:14px}
+.diag-result .box-title{font-weight:900;font-size:19px;color:var(--plum)}
+.diag-result a.cta-btn{margin:12px 0 4px}
+.proposal-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--plum2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
+.proposal-card p{margin:4px 0;font-size:15.5px}
 .exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する</title>
@@ -172,11 +188,12 @@ body.mnav-open .mnav-panel{transform:none;visibility:visible}
 header.site-head nav,header.site-head .site-sub{display:none!important}body{padding-bottom:0!important}table.fact-table{display:block;overflow-x:auto;font-size:14px}
 }
 </style></head>
-<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="compare/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>カード比較</span></a></nav>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="check/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>切り分け診断</span></a></nav>
 <header class="site-head">
 <div class="site-name"><a href="./">審査の不安、ほんとのところ</a></div>
 <div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
 <nav>
+<a href="check/">切り分け診断</a>
 <a href="mechanism/">審査の仕組み</a>
 <a href="first/">初めての人の審査</a>
 <a href="student/">学生の審査</a>
@@ -192,9 +209,14 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <main>
 <section class="active" data-desc="クレジットカードの審査に通るか不安な人のための検証サイト。審査で何を見られるか、初めて・学生・主婦・パート・過去に落ちた人など属性ごとの不安の中身と備え方を整理します。" data-page="top" data-title="審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する">
 <h1>「審査に通るか不安」で検索した人のために</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>審査で見られるのは、属性情報・信用情報・申込履歴の3つです。</li><li>不安の中身は属性ごとに違うため、自分に近い入口から読むのが近道です。</li><li>候補を絞ったら、申し込む前に公式ページで最新の条件を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">まず、自分の属性から入ってください</a></li><li><a href="#sec-2">このサイトの物差し</a></li><li><a href="#sec-3">読む順番に迷ったら</a></li></ol></nav>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>審査で見られるのは、属性情報・信用情報・申込履歴の3つです。</li><li>不安の中身は属性ごとに違うため、自分に近い入口から読むのが近道です。</li><li>候補を絞ったら、申し込む前に公式ページで最新の条件を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">まず、自分の属性から入ってください</a></li><li><a href="#sec-2">このサイトの確かめ方（物差し）</a></li><li><a href="#sec-3">先に要点だけ</a></li><li><a href="#sec-4">読む順番に迷ったら</a></li><li><a href="#sec-5">目的から探す</a></li></ol></nav>
 <p class="lead">クレジットカードを作るとき、多くの人が気になるのが「審査に通るかどうか」です。</p>
 <p>審査ではどのような情報が確認されるのか、自分の属性によってどんな点に注意すればよいのか、審査に落ちた場合は何を確認すればよいのか。このサイトでは、そうした疑問を順番に整理していく検証ノートです。</p>
+<div class="diag-banner">
+<div class="diag-catch">30秒、タップだけ。あなたに合う進み方が分かります</div>
+<p>今の状況と、いちばんの不安に答えるだけ。属性と目的に合った読み順と、候補の探し方を提案します。</p>
+<a href="check/">切り分け診断をはじめる</a>
+</div>
 <div class="point-box">
 <div class="box-title">運営者情報・情報の正確性・免責事項</div>
 <p>このサイトは審査の不安、ほんとのところ運営チームが運営しています。審査の仕組みはCIC、日本信用情報機構（JICC）、全国銀行個人信用情報センター（KSC）など信用情報機関の公開情報をもとに整理し、数字や条件には確認日を付けています。審査基準は各カード会社が定めるもので、審査の結果は各カード会社の判断によります。申し込みの前には、各カード会社の公式ページで最新の条件をご確認ください。詳しくは<a href="about/">このサイトについて（運営者情報）</a>と<a href="privacy/">プライバシーポリシー（免責事項）</a>をご覧ください。</p>
@@ -227,19 +249,27 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="retry/">落ちた後の立て直しへ</a>
 </div>
 </div>
-<h2 id="sec-2">このサイトの物差し</h2>
+<h2 id="sec-2">このサイトの確かめ方（物差し）</h2>
 <ul class="key-list">
-<li><strong>審査の仕組みから書く</strong> ― 属性情報・信用情報・申込情報の3つを軸に、審査で確認される情報とその役割を説明します。</li>
-<li><strong>条件で整理する</strong> ― 「申し込みやすさ」や「審査に関する条件」を整理します。ただし、実際の審査基準や結果は各社の判断によるものであり、結果は各社の審査によります。</li>
-<li><strong>数字には確認日を付ける</strong> ― 年会費やキャンペーン条件など、変わりやすい情報には確認した日付を明記します。</li>
-<li><strong>比較は検証のあと</strong> ― まず審査の仕組みや属性別の注意点を理解し、そのうえでカードの比較表を見られる構成にしています。</li>
+<li><strong>属性から入ります</strong> ― カードの名前ではなく、「初めて」「学生」「主婦・パート」「落ちた後」という今の状況から分けます。</li>
+<li><strong>見られる情報で確かめます</strong> ― 属性情報・信用情報・申込履歴の3つが、審査で参照される情報です。詳しくは<a href="mechanism/">審査の仕組み</a>にまとめています。</li>
+<li><strong>申込条件との一致を見ます</strong> ― 自分の属性が申込条件に含まれているかが、候補選びの最初の分かれ目です。</li>
+<li><strong>数字には確認日を付けます</strong> ― 年会費やキャンペーン条件など、変わりやすい情報は公式ページでの確認へ案内し、確認した日付を明記します。</li>
+<li><strong>比較は切り分けのあと</strong> ― まず<a href="check/">切り分け診断</a>と属性別の注意点で進み方を決め、そのうえで<a href="compare/">比較表</a>を見られる構成にしています。</li>
+</ul>
+<h2 id="sec-3">先に要点だけ</h2>
+<ul class="key-list">
+<li>審査の結果は各カード会社の判断によります。申し込む前に分かるのは「見られる情報」と「備え方」までです。</li>
+<li>短期間に何社も申し込むと、その履歴自体が次の審査で見られます。候補は1枚に絞るのが基本です。</li>
+<li>携帯電話の端末代金の分割払いも信用情報の対象です。支払いの遅れは、学生でも審査に影響します。</li>
+<li>世帯年収を申告できるカードでは、配偶者の収入も材料になります。</li>
 </ul>
 <div class="warn">
 <div class="box-title">最初に書いておくこと</div>
 <p>一般的なクレジットカードの発行には審査があります。「審査なし」「無条件で通る」といった案内には注意が必要です。</p>
 <p>このサイトでは、審査に関する情報を扱うからこそ、確認できる事実と推測を区別し、正確に伝えることを大切にしています。正確さこそが、このテーマで信頼を得るための基本だと考えています。</p>
 </div>
-<h2 id="sec-3">読む順番に迷ったら</h2>
+<h2 id="sec-4">読む順番に迷ったら</h2>
 <div class="mini-grid">
 <div class="mini-card">
 <span class="mini-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 44 44"><circle cx="19" cy="19" r="11"></circle><line x1="27.5" x2="39" y1="27.5" y2="39"></line></svg></span>
@@ -260,6 +290,33 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <a href="campaign/">キャンペーン条件の読み方</a>
 </div>
 </div>
+<h2 id="sec-5">目的から探す</h2>
+<div class="card-grid">
+<div class="scene-card">
+<div class="scene-num">目的 1</div>
+<h3>初めての1枚を確実に作りたい</h3>
+<p>申込の流れと記入の注意点を押さえ、条件に合う候補を1枚に絞る進み方です。</p>
+<a href="first/">初めての人の審査へ</a>
+</div>
+<div class="scene-card">
+<div class="scene-num">目的 2</div>
+<h3>落ちた後、次をどうするか決めたい</h3>
+<p>申込の記録が残る仕組みと、再申し込みまでの間隔、信用情報の確認手順を整理します。</p>
+<a href="retry/">落ちた後の立て直しへ</a>
+</div>
+<div class="scene-card">
+<div class="scene-num">目的 3</div>
+<h3>条件で候補を比べたい</h3>
+<p>属性との相性と申込条件の目安で整理した表から、自分の状況に合う候補を探せます。</p>
+<a href="compare/">条件で整理したカード比較へ</a>
+</div>
+<div class="scene-card">
+<div class="scene-num">目的 4</div>
+<h3>キャンペーンの数字を読み解きたい</h3>
+<p>「最大」の内訳と、申し込む前に見る場所を知っておくと、数字の見かけに惑わされません。</p>
+<a href="campaign/">キャンペーン条件の読み方へ</a>
+</div>
+</div>
 <div class="point-box">
 <div class="box-title">「ほんとのところ」シリーズ</div>
 <p>同じ「ほんとのところ」シリーズには、ほかの検証サイトもあります。</p>
@@ -269,7 +326,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 </ul>
 </div>
 <div class="rel-links">
-関連：<a href="mechanism/">審査は何を見るか</a><a href="compare/">条件で整理したカード比較</a><a href="faq/">困りごと・FAQ</a>
+関連：<a href="check/">切り分け診断</a><a href="mechanism/">審査は何を見るか</a><a href="compare/">条件で整理したカード比較</a><a href="faq/">困りごと・FAQ</a>
 </div>
 <p class="checked-note">掲載内容は2026年12月5日時点の確認に基づきます。カードの条件は変わることがあるため、申し込みの前に各カード会社の公式ページで最新の条件を確認してください。</p>
 </section>
@@ -285,7 +342,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 
-<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="first/">初めての人</a></li><li><a href="student/">学生</a></li><li><a href="partner/">主婦・パート・無職</a></li><li><a href="retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="mechanism/">審査の仕組み</a></li><li><a href="compare/">条件別カード比較</a></li><li><a href="campaign/">キャンペーンの読み方</a></li><li><a href="faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="search/">サイト内検索</a></li><li><a href="about/">このサイトについて</a></li><li><a href="privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">切り分け</div><ul class="mnav-list"><li><a href="check/">切り分け診断</a></li></ul><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="first/">初めての人</a></li><li><a href="student/">学生</a></li><li><a href="partner/">主婦・パート・無職</a></li><li><a href="retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="mechanism/">審査の仕組み</a></li><li><a href="compare/">条件別カード比較</a></li><li><a href="campaign/">キャンペーンの読み方</a></li><li><a href="faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="search/">サイト内検索</a></li><li><a href="about/">このサイトについて</a></li><li><a href="privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
 (function(){
 var b=document.body;
 function close(){b.classList.remove('mnav-open');}

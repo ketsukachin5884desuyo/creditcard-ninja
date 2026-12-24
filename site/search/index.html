@@ -102,6 +102,22 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
 .toc-box li{margin:2px 0;font-size:15px}
 .exit-box{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:12px 16px;margin:18px 0}
 .exit-box .box-title{font-weight:700;font-size:18px;color:var(--plum);margin-bottom:4px}
+.diag-banner{background:var(--plum);color:#fff;border-radius:12px;padding:18px;margin:16px 0;text-align:center}
+.diag-banner .diag-catch{font-size:21px;font-weight:900;line-height:1.5}
+.diag-banner p{color:#EDEEF2;font-size:14.5px}
+.diag-banner a{display:block;background:#fff;color:var(--plum);font-weight:900;font-size:18px;text-decoration:none;padding:14px;border-radius:8px;margin-top:10px}
+.diag{background:var(--card);border:2px solid var(--plum);border-radius:12px;padding:16px;margin:16px 0}
+.diag .diag-step{font-size:13px;font-weight:700;color:var(--plum2)}
+.diag .diag-q{font-size:20px;font-weight:900;color:var(--plum);margin:6px 0 12px;line-height:1.5}
+.diag .diag-opts{display:grid;gap:10px}
+.diag .diag-opts button{font:inherit;font-size:17px;font-weight:700;text-align:left;background:var(--silver-bg);border:2px solid var(--silver);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.diag .diag-opts button:active{background:#F5E9E9;border-color:var(--plum2)}
+.diag-result{background:#F5E9E9;border:1px solid var(--silver);border-radius:10px;padding:14px 16px;margin-top:14px}
+.diag-result .box-title{font-weight:900;font-size:19px;color:var(--plum)}
+.diag-result a.cta-btn{margin:12px 0 4px}
+.proposal-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--plum2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
+.proposal-card p{margin:4px 0;font-size:15.5px}
 .exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 </style>
 <title>サイト内検索｜審査の不安、ほんとのところ</title>
@@ -178,11 +194,12 @@ body.mnav-open .mnav-panel{transform:none;visibility:visible}
 header.site-head nav,header.site-head .site-sub{display:none!important}body{padding-bottom:0!important}table.fact-table{display:block;overflow-x:auto;font-size:14px}
 }
 </style></head>
-<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../compare/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>カード比較</span></a></nav>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../check/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>切り分け診断</span></a></nav>
 <header class="site-head">
 <div class="site-name"><a href="../">審査の不安、ほんとのところ</a></div>
 <div class="site-sub">クレジットカードの審査で何を見られるか、属性ごとに確かめる検証ノート</div>
 <nav>
+<a href="../check/">切り分け診断</a>
 <a href="../mechanism/">審査の仕組み</a>
 <a href="../first/">初めての人の審査</a>
 <a href="../student/">学生の審査</a>
@@ -206,6 +223,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 </div>
 <ul class="page-list">
 <li><span class="pl-title"><a href="../">トップ</a></span><div class="pl-desc">属性別の入口。初めて・学生・主婦・パート・過去に落ちた人、それぞれの不安から入るページです。</div></li>
+<li><span class="pl-title"><a href="../check/">切り分け診断</a></span><div class="pl-desc">タップで答える6つの質問で、属性と目的に合った進み方を提案します。</div></li>
 <li><span class="pl-title"><a href="../mechanism/">審査は何を見るか</a></span><div class="pl-desc">属性情報・信用情報・申込履歴の3つの情報と、落ちる理由の整理、信用情報機関の役割。</div></li>
 <li><span class="pl-title"><a href="../first/">初めての人の審査</a></span><div class="pl-desc">1枚目の申込の流れ、必要なもの、年齢の条件、記入ミスで落ちないための確認リスト。</div></li>
 <li><span class="pl-title"><a href="../student/">学生の審査</a></span><div class="pl-desc">収入がなくても作れる理由、限度額、親の同意、アルバイト収入、携帯電話の分割払いと信用情報。</div></li>
@@ -247,7 +265,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <p>このサイトにはアフィリエイト広告が含まれる場合があります。</p>
 </footer>
 
-<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="../first/">初めての人</a></li><li><a href="../student/">学生</a></li><li><a href="../partner/">主婦・パート・無職</a></li><li><a href="../retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="../mechanism/">審査の仕組み</a></li><li><a href="../compare/">条件別カード比較</a></li><li><a href="../campaign/">キャンペーンの読み方</a></li><li><a href="../faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../search/">サイト内検索</a></li><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mnav-group">切り分け</div><ul class="mnav-list"><li><a href="../check/">切り分け診断</a></li></ul><div class="mnav-group">属性から探す</div><ul class="mnav-list"><li><a href="../first/">初めての人</a></li><li><a href="../student/">学生</a></li><li><a href="../partner/">主婦・パート・無職</a></li><li><a href="../retry/">過去に落ちた人</a></li></ul><div class="mnav-group">検証と比較</div><ul class="mnav-list"><li><a href="../mechanism/">審査の仕組み</a></li><li><a href="../compare/">条件別カード比較</a></li><li><a href="../campaign/">キャンペーンの読み方</a></li><li><a href="../faq/">困りごと・FAQ</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../search/">サイト内検索</a></li><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
 (function(){
 var b=document.body;
 function close(){b.classList.remove('mnav-open');}
