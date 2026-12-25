@@ -119,6 +119,27 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
 .proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
 .proposal-card p{margin:4px 0;font-size:15.5px}
 .exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+
+.owl{display:block;height:auto}
+.guide-row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.guide-row .owl{width:104px;flex:none}
+.guide-row .guide-title{font-weight:900;font-size:18px;color:var(--plum);line-height:1.55}
+.guide-row p{margin:4px 0;font-size:15px}
+.diag-banner .owl{width:128px;margin:0 auto 4px}
+.big-nums{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.big-nums{grid-template-columns:repeat(3,1fr)}}
+.big-num{border-radius:12px;padding:16px;color:#fff;display:flex;flex-direction:column}
+.big-num .bn-label{font-size:13.5px;font-weight:700;opacity:.92}
+.big-num .bn-value{font-size:34px;font-weight:900;line-height:1.3;margin:2px 0}
+.big-num .bn-note{font-size:13.5px;line-height:1.65;margin-top:auto}
+.bn-wine{background:linear-gradient(135deg,#7E2A35,#5E2129)}
+.bn-owl{background:linear-gradient(135deg,#5B7A8C,#3E5A6B)}
+.bn-amber{background:linear-gradient(135deg,#C08A2D,#9A6B1C)}
+.scene-card,.mini-card{display:flex;flex-direction:column}
+.scene-card p,.mini-card p{min-height:3.2em}
+.scene-card a,.mini-card a{margin-top:auto}
+table.fact-table tr td:first-child{font-size:17px;font-weight:900}
+table.fact-table tr td:nth-child(2){font-weight:700;color:var(--plum2)}
 </style>
 <title>条件で整理したカード比較｜申込条件の目安（年齢・属性）・表の読み方｜審査の不安、ほんとのところ</title>
 <meta content="審査の不安がある人向けに、申込を案内できるカードを属性との相性で整理した比較表。年会費・発行スピード・対象条件は公式ページでの確認を案内し、リンクの有無で順位を変えない方針を明記します。" name="description"/>
@@ -217,6 +238,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <nav class="crumbs"><a href="../">トップ</a> ＞ 条件で整理したカード比較</nav>
 <h1>条件で整理したカード比較</h1>
 <p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>この表は、属性との相性で申込先を探すための整理表です。</li><li>年会費やキャンペーン条件は、公式ページで最新の内容を確認します。</li><li>申し込む前に、属性・条件・申込間隔の3点を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">表の読み方</a></li><li><a href="#sec-2">目的別の提案</a></li><li><a href="#sec-3">有名なのに載っていないカードについて</a></li></ol></nav>
+<div class="guide-row"><img alt="説明するフクロウ" class="owl" loading="lazy" src="/assets/owl-teacher.webp"/><div class="guide-main"><div class="guide-title">属性との相性で候補を絞ります</div><p>条件は公式ページで最新のものを確認してください。</p></div></div>
 <p class="lead">この表は、審査の不安がある人が自分の属性に合う申込先を探すための整理表です。並び順は属性との相性の説明順です。</p>
 <h2 id="sec-1">表の読み方</h2>
 <ul class="key-list">
@@ -238,7 +260,7 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <tr><td>セゾンの提携カード各種</td><td>クレディセゾンほか</td><td>店舗・施設ごとに提携カードがあり、よく使う店のカードから入りやすい顔ぶれです。</td><td>提携先ごとに条件が分かれます。年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-saison-partner --><span class="exit-slot" data-exit="a8-saison-partner">公式ページで条件を確認</span></td></tr>
 <tr><td>TOKYU CARD</td><td>東急カード</td><td>東急線沿線の利用が多い人向け。沿線の生活圏に根ざした提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-tokyu --><span class="exit-slot" data-exit="a8-tokyu">公式ページで条件を確認</span></td></tr>
 <tr><td>JAカード</td><td>JAバンク</td><td>JAの口座を持つ人向け。地域の金融機関の窓口で相談しながら作りたい人の候補です。</td><td>JAの口座を持つ人向け。年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:a8-ja --><span class="exit-slot" data-exit="a8-ja">公式ページで条件を確認</span></td></tr>
-<tr><td>Nexus Card</td><td>Nexus Card</td><td>審査に不安がある層の受け皿として案内されることの多いカードです。条件は公式ページで必ず確認してください。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><span class="pr-tag">PR</span> <a href="https://px.a8.net/svt/ejp?a8mat=4BIL0F+AS74Y2+4T5W+5YJRM" rel="nofollow">【Nexus Card】</a>
+<tr><td>Nexus Card</td><td>Nexus Card</td><td>審査に不安がある層の受け皿として案内されることの多いカードです。条件は公式ページで必ず確認してください。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><span class="pr-tag">PR</span> ➡ <a href="https://px.a8.net/svt/ejp?a8mat=4BIL0F+AS74Y2+4T5W+5YJRM" rel="nofollow">Nexus Card</a>
 <img alt="" border="0" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIL0F+AS74Y2+4T5W+5YJRM" width="1"/></td></tr>
 <tr><td>dカード GOLD U</td><td>NTTドコモ</td><td>若年層向けとされるゴールドカード。ドコモの回線契約がある人の候補になります。</td><td>若年層向けとされます。対象年齢・属性は公式ページで確認</td><td><!-- exit:a8-dcard-gold-u --><span class="exit-slot" data-exit="a8-dcard-gold-u">公式ページで条件を確認</span></td></tr>
 <tr><td>コスモ・ザ・カード・オーパス</td><td>イオンフィナンシャルサービス</td><td>コスモ石油のガソリンスタンドを使う人向けの提携カードです。</td><td>年齢・属性の個別条件は公式ページで確認</td><td><!-- exit:vc-cosmo --><span class="exit-slot" data-exit="vc-cosmo">公式ページで条件を確認</span></td></tr>

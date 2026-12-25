@@ -119,6 +119,27 @@ footer p{font-size:12.5px;color:#C4B0AE;max-width:880px}
 .proposal-card .box-title{font-weight:900;font-size:18px;color:var(--plum)}
 .proposal-card p{margin:4px 0;font-size:15.5px}
 .exit-slot{display:inline-block;background:var(--silver-bg);border:1px solid var(--silver);border-radius:6px;padding:4px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+
+.owl{display:block;height:auto}
+.guide-row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.guide-row .owl{width:104px;flex:none}
+.guide-row .guide-title{font-weight:900;font-size:18px;color:var(--plum);line-height:1.55}
+.guide-row p{margin:4px 0;font-size:15px}
+.diag-banner .owl{width:128px;margin:0 auto 4px}
+.big-nums{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.big-nums{grid-template-columns:repeat(3,1fr)}}
+.big-num{border-radius:12px;padding:16px;color:#fff;display:flex;flex-direction:column}
+.big-num .bn-label{font-size:13.5px;font-weight:700;opacity:.92}
+.big-num .bn-value{font-size:34px;font-weight:900;line-height:1.3;margin:2px 0}
+.big-num .bn-note{font-size:13.5px;line-height:1.65;margin-top:auto}
+.bn-wine{background:linear-gradient(135deg,#7E2A35,#5E2129)}
+.bn-owl{background:linear-gradient(135deg,#5B7A8C,#3E5A6B)}
+.bn-amber{background:linear-gradient(135deg,#C08A2D,#9A6B1C)}
+.scene-card,.mini-card{display:flex;flex-direction:column}
+.scene-card p,.mini-card p{min-height:3.2em}
+.scene-card a,.mini-card a{margin-top:auto}
+table.fact-table tr td:first-child{font-size:17px;font-weight:900}
+table.fact-table tr td:nth-child(2){font-weight:700;color:var(--plum2)}
 </style>
 <title>審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する</title>
 <meta content="クレジットカードの審査に通るか不安な人のための検証サイト。審査で何を見られるか、初めて・学生・主婦・パート・過去に落ちた人など属性ごとの不安の中身と備え方を整理します。" name="description"/>
@@ -209,111 +230,115 @@ header.site-head nav,header.site-head .site-sub{display:none!important}body{padd
 <main>
 <section class="active" data-desc="クレジットカードの審査に通るか不安な人のための検証サイト。審査で何を見られるか、初めて・学生・主婦・パート・過去に落ちた人など属性ごとの不安の中身と備え方を整理します。" data-page="top" data-title="審査の不安、ほんとのところ｜クレジットカードの審査を属性ごとに検証する">
 <h1>「審査に通るか不安」で検索した人のために</h1>
-<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>審査で見られるのは、属性情報・信用情報・申込履歴の3つです。</li><li>不安の中身は属性ごとに違うため、自分に近い入口から読むのが近道です。</li><li>候補を絞ったら、申し込む前に公式ページで最新の条件を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">まず、自分の属性から入ってください</a></li><li><a href="#sec-2">このサイトの確かめ方（物差し）</a></li><li><a href="#sec-3">先に要点だけ</a></li><li><a href="#sec-4">読む順番に迷ったら</a></li><li><a href="#sec-5">目的から探す</a></li></ol></nav>
+<p class="date-line">公開日：2026年12月7日／更新日：2026年12月25日</p><div class="conclusion-box"><div class="box-title">このページの結論</div><ul><li>審査で見られるのは、属性情報・信用情報・申込履歴の3つです。</li><li>不安の中身は属性ごとに違うため、自分に近い入口から読むのが近道です。</li><li>候補を絞ったら、申し込む前に公式ページで最新の条件を確認します。</li></ul></div><nav aria-label="目次" class="toc-box"><div class="box-title">目次</div><ol><li><a href="#sec-1">結論：不安の中身は、属性で分かれます</a></li><li><a href="#sec-2">図で見る：審査で見られる3つの情報</a></li><li><a href="#sec-3">属性別の入口</a></li><li><a href="#sec-4">比較するときの物差し</a></li><li><a href="#sec-5">読む順番に迷ったら</a></li><li><a href="#sec-6">目的から探す</a></li></ol></nav>
 <p class="lead">クレジットカードを作るとき、多くの人が気になるのが「審査に通るかどうか」です。</p>
 <p>審査ではどのような情報が確認されるのか、自分の属性によってどんな点に注意すればよいのか、審査に落ちた場合は何を確認すればよいのか。このサイトでは、そうした疑問を順番に整理していく検証ノートです。</p>
 <div class="diag-banner">
+<img alt="案内役のフクロウ" class="owl" loading="lazy" src="/assets/owl-point.webp"/>
 <div class="diag-catch">30秒、タップだけ。あなたに合う進み方が分かります</div>
 <p>今の状況と、いちばんの不安に答えるだけ。属性と目的に合った読み順と、候補の探し方を提案します。</p>
 <a href="check/">切り分け診断をはじめる</a>
+</div>
+<h2 id="sec-1">結論：不安の中身は、属性で分かれます</h2>
+<div class="guide-row"><img alt="説明するフクロウ" class="owl" loading="lazy" src="/assets/owl-teacher.webp"/><div class="guide-main"><div class="guide-title">同じ「審査が不安」でも、備える場所が違います</div><p>初めての人は申込手続きの正確さ、学生は限度額と携帯電話の支払い、主婦・パートの人は申込条件に自分の属性が含まれているか、過去に落ちた人は立て直しの順番が、それぞれの分かれ目です。</p></div></div>
+<p>初めてカードを作る方は、収入の多寡よりも、本人確認書類と現住所の一致や、勤務先・年収を正確に記入できるかどうかが土台になります。学生の方は、収入が少ないことを前提に設計されたカードが候補になり、携帯電話の端末代金の分割払いに遅れがないかも見られます。主婦・パート・無職の方は、世帯年収を申告できるカードかどうかで候補が変わります。過去に審査に落ちた方は、次の申し込みを急ぐ前に、申込の記録と信用情報の状態を確認する立て直しが先です。</p>
+<p>落とし穴として気をつけたいのは、短期間に何社も申し込むことと、申込み情報の食い違いです。申し込んだ記録自体が次の審査で見られるため、候補は1枚に絞るのが基本です。</p>
+<h2 id="sec-2">図で見る：審査で見られる3つの情報</h2>
+<div class="big-nums">
+<div class="big-num bn-wine"><div class="bn-label">属性情報</div><div class="bn-value">今の状況</div><div class="bn-note">年齢・職業・年収・住まいなど、申込書に書く情報です。正確に書けることが土台になります。</div></div>
+<div class="big-num bn-owl"><div class="bn-label">信用情報</div><div class="bn-value">3機関</div><div class="bn-note">CIC・JICC・KSCの3つの信用情報機関に、契約と支払いの記録が残ります。本人は開示請求で確認できます。</div></div>
+<div class="big-num bn-amber"><div class="bn-label">申込履歴</div><div class="bn-value">1枚に絞る</div><div class="bn-note">申し込んだ記録も見られます。短期間に何社も申し込むより、候補を1枚に絞る進み方が基本です。</div></div>
 </div>
 <div class="point-box">
 <div class="box-title">運営者情報・情報の正確性・免責事項</div>
 <p>このサイトは審査の不安、ほんとのところ運営チームが運営しています。審査の仕組みはCIC、日本信用情報機構（JICC）、全国銀行個人信用情報センター（KSC）など信用情報機関の公開情報をもとに整理し、数字や条件には確認日を付けています。審査基準は各カード会社が定めるもので、審査の結果は各カード会社の判断によります。申し込みの前には、各カード会社の公式ページで最新の条件をご確認ください。詳しくは<a href="about/">このサイトについて（運営者情報）</a>と<a href="privacy/">プライバシーポリシー（免責事項）</a>をご覧ください。</p>
 </div>
-<h2 id="sec-1">まず、自分の属性から入ってください</h2>
+<h2 id="sec-3">属性別の入口</h2>
 <p>審査に対する不安は、年齢や職業、収入、これまでのカード利用経験などによって異なります。自分に近い入口から読んでみてください。</p>
 <div class="card-grid">
 <div class="scene-card">
 <div class="scene-num">属性 1</div>
 <h3>初めてカードを作る人</h3>
-<p>何を準備すればよいのか、申し込みの条件や申込書の記入で気をつけることは何か。初めての1枚を作る前に知っておきたい基本を整理します。</p>
+<p>申込の流れと記入の注意点を押さえ、条件に合う候補を1枚に絞ります。</p>
 <a href="first/">初めての人の審査へ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">属性 2</div>
 <h3>学生</h3>
-<p>学生でもクレジットカードを作れるのはなぜか、利用限度額はどのように決まるのか、親の同意は必要なのか。学生の申し込みで知っておきたい条件や注意点を整理します。</p>
+<p>収入が少ないことを前提にしたカードの仕組みと、限度額の目安を整理します。</p>
 <a href="student/">学生の審査へ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">属性 3</div>
 <h3>主婦・パート・無職・アルバイト</h3>
-<p>自分の収入が少ない、あるいは収入がない場合、申し込みでは何に注意すればよいのか。配偶者の収入や職業の記入方法なども含めて整理します。</p>
+<p>世帯年収を申告できるカードかどうかで、候補の顔ぶれが変わります。</p>
 <a href="partner/">主婦・パート・無職の審査へ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">属性 4</div>
 <h3>過去に審査に落ちた人</h3>
-<p>審査に落ちても、理由が具体的に知らされるとは限りません。次の申し込みを急ぐ前に確認したいことや、信用情報の確認方法、再申し込みを考える際の注意点を説明します。</p>
+<p>申込の記録と信用情報を確認し、再申し込みまでの順番を整理します。</p>
 <a href="retry/">落ちた後の立て直しへ</a>
 </div>
 </div>
-<h2 id="sec-2">このサイトの確かめ方（物差し）</h2>
+<h2 id="sec-4">比較するときの物差し</h2>
 <ul class="key-list">
-<li><strong>属性から入ります</strong> ― カードの名前ではなく、「初めて」「学生」「主婦・パート」「落ちた後」という今の状況から分けます。</li>
+<li><strong>属性から入ります</strong> ― 結論が属性で分かれるからこそ、カードの名前ではなく「初めて」「学生」「主婦・パート」「落ちた後」という今の状況から分けます。</li>
 <li><strong>見られる情報で確かめます</strong> ― 属性情報・信用情報・申込履歴の3つが、審査で参照される情報です。詳しくは<a href="mechanism/">審査の仕組み</a>にまとめています。</li>
 <li><strong>申込条件との一致を見ます</strong> ― 自分の属性が申込条件に含まれているかが、候補選びの最初の分かれ目です。</li>
 <li><strong>数字には確認日を付けます</strong> ― 年会費やキャンペーン条件など、変わりやすい情報は公式ページでの確認へ案内し、確認した日付を明記します。</li>
 <li><strong>比較は切り分けのあと</strong> ― まず<a href="check/">切り分け診断</a>と属性別の注意点で進み方を決め、そのうえで<a href="compare/">比較表</a>を見られる構成にしています。</li>
-</ul>
-<h2 id="sec-3">先に要点だけ</h2>
-<ul class="key-list">
-<li>審査の結果は各カード会社の判断によります。申し込む前に分かるのは「見られる情報」と「備え方」までです。</li>
-<li>短期間に何社も申し込むと、その履歴自体が次の審査で見られます。候補は1枚に絞るのが基本です。</li>
-<li>携帯電話の端末代金の分割払いも信用情報の対象です。支払いの遅れは、学生でも審査に影響します。</li>
-<li>世帯年収を申告できるカードでは、配偶者の収入も材料になります。</li>
 </ul>
 <div class="warn">
 <div class="box-title">最初に書いておくこと</div>
 <p>一般的なクレジットカードの発行には審査があります。「審査なし」「無条件で通る」といった案内には注意が必要です。</p>
 <p>このサイトでは、審査に関する情報を扱うからこそ、確認できる事実と推測を区別し、正確に伝えることを大切にしています。正確さこそが、このテーマで信頼を得るための基本だと考えています。</p>
 </div>
-<h2 id="sec-4">読む順番に迷ったら</h2>
+<h2 id="sec-5">読む順番に迷ったら</h2>
 <div class="mini-grid">
 <div class="mini-card">
 <span class="mini-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 44 44"><circle cx="19" cy="19" r="11"></circle><line x1="27.5" x2="39" y1="27.5" y2="39"></line></svg></span>
 <div class="mini-title">まず全体像から</div>
-<p>「審査は何を見るか」で、審査に関係する3つの情報を先に押さえておくと、属性別のページも理解しやすくなります。</p>
+<p>審査で見られる3つの情報を先に押さえると、属性別のページも読みやすくなります。</p>
 <a href="mechanism/">審査は何を見るか</a>
 </div>
 <div class="mini-card">
 <span class="mini-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 44 44"><rect height="22" rx="3" width="34" x="5" y="12"></rect><line x1="5" x2="39" y1="20" y2="20"></line></svg></span>
 <div class="mini-title">カードを比べたい</div>
-<p>申し込み条件や年会費などを整理した比較表から、自分の希望や状況に合うカードの候補を探せます。</p>
+<p>属性との相性と申込条件の目安で整理した表から、候補を探せます。</p>
 <a href="compare/">条件で整理したカード比較</a>
 </div>
 <div class="mini-card">
 <span class="mini-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 44 44"><path d="M9 9h13l13 13-13 13L9 22z"></path><circle cx="16" cy="16" r="2.5"></circle></svg></span>
 <div class="mini-title">申し込みの前に</div>
-<p>キャンペーン条件の読み方を確認しておくと、「最大◯%」という数字だけで判断せず、実際に適用される条件や還元内容を確認できます。</p>
+<p>「最大」の内訳を知っておくと、数字の見かけに惑わされません。</p>
 <a href="campaign/">キャンペーン条件の読み方</a>
 </div>
 </div>
-<h2 id="sec-5">目的から探す</h2>
+<h2 id="sec-6">目的から探す</h2>
 <div class="card-grid">
 <div class="scene-card">
 <div class="scene-num">目的 1</div>
 <h3>初めての1枚を確実に作りたい</h3>
-<p>申込の流れと記入の注意点を押さえ、条件に合う候補を1枚に絞る進み方です。</p>
+<p>記入の注意点を押さえ、候補を1枚に絞る進み方です。</p>
 <a href="first/">初めての人の審査へ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">目的 2</div>
 <h3>落ちた後、次をどうするか決めたい</h3>
-<p>申込の記録が残る仕組みと、再申し込みまでの間隔、信用情報の確認手順を整理します。</p>
+<p>再申し込みまでの間隔と、信用情報の確認手順を整理します。</p>
 <a href="retry/">落ちた後の立て直しへ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">目的 3</div>
 <h3>条件で候補を比べたい</h3>
-<p>属性との相性と申込条件の目安で整理した表から、自分の状況に合う候補を探せます。</p>
+<p>整理した表から、自分の状況に合う候補を探せます。</p>
 <a href="compare/">条件で整理したカード比較へ</a>
 </div>
 <div class="scene-card">
 <div class="scene-num">目的 4</div>
 <h3>キャンペーンの数字を読み解きたい</h3>
-<p>「最大」の内訳と、申し込む前に見る場所を知っておくと、数字の見かけに惑わされません。</p>
+<p>「最大」の内訳と、申し込む前に見る場所を整理します。</p>
 <a href="campaign/">キャンペーン条件の読み方へ</a>
 </div>
 </div>
